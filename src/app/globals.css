@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-caveat), cursive;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #F1F2F7;
+  --color-surface: #FFFFFF;
+  --color-blush: #FCEBF1;
+  --color-blush-hover: #F9DCE6;
+  --color-cobalt: #1F3FE8;
+  --color-cobalt-dark: #1632C8;
+  --color-magenta: #C82669;
+  --color-pink-bright: #E03E7E;
+  --color-ink: #191B24;
+  --color-muted: #5C6175;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #F1F2F7;
+  color: #191B24;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+.font-brand {
+  font-family: var(--font-display);
+}
+
+.app-card-shadow {
+  box-shadow: 0 10px 30px -12px rgba(25, 27, 36, 0.08);
+}
+
+.phone-frame-shadow {
+  box-shadow: 0 24px 50px -16px rgba(31, 63, 232, 0.18);
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+::selection {
+  background-color: #FCEBF1;
+  color: #1F3FE8;
+}
