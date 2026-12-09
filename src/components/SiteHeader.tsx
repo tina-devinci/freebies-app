@@ -1,26 +1,30 @@
 import Link from "next/link";
 
-export type ActiveNavPage = "home" | "upcoming" | "join";
+export type ActiveNavPage = "home" | "upcoming" | "join" | "account";
 
 interface SiteHeaderProps {
   active: ActiveNavPage;
   pinkLogo?: boolean;
+  topRightText?: string;
 }
 
 const NAV_ITEMS: { label: string; href: string; id: ActiveNavPage }[] = [
   { label: "Ce mois-ci", href: "/", id: "home" },
   { label: "À venir", href: "/a-venir", id: "upcoming" },
   { label: "Nous rejoindre", href: "/nous-rejoindre", id: "join" },
+  { label: "Mon compte", href: "/mon-compte", id: "account" },
 ];
 
-export function SiteHeader({ active, pinkLogo = false }: SiteHeaderProps) {
+export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeaderProps) {
   return (
     <>
       <header className="topline">
         <p>Tout ce qui est gratuit, autour de toi</p>
-        <a href="https://www.instagram.com/freebies.paris/" target="_blank" rel="noreferrer">
-          @freebies.paris
-        </a>
+        {topRightText ? <span>{topRightText}</span> : (
+          <a href="https://www.instagram.com/freebies.paris/" target="_blank" rel="noreferrer">
+            @freebies.paris
+          </a>
+        )}
       </header>
 
       <section className="masthead" aria-label="Freebies Paris">
