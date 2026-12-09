@@ -4,7 +4,7 @@ export type ActiveNavPage = "home" | "upcoming" | "join";
 
 interface SiteHeaderProps {
   active: ActiveNavPage;
-  size?: "home" | "compact";
+  pinkLogo?: boolean;
 }
 
 const NAV_ITEMS: { label: string; href: string; id: ActiveNavPage }[] = [
@@ -13,7 +13,7 @@ const NAV_ITEMS: { label: string; href: string; id: ActiveNavPage }[] = [
   { label: "Nous rejoindre", href: "/nous-rejoindre", id: "join" },
 ];
 
-export function SiteHeader({ active, size = "compact" }: SiteHeaderProps) {
+export function SiteHeader({ active, pinkLogo = false }: SiteHeaderProps) {
   return (
     <>
       <header className="topline">
@@ -23,9 +23,9 @@ export function SiteHeader({ active, size = "compact" }: SiteHeaderProps) {
         </a>
       </header>
 
-      <section className={`masthead masthead--${size}`} aria-label="Freebies Paris">
-        <Link href="/" className="masthead-link" aria-label="Freebies, accueil">
-          {size === "home" ? <h1>FREEBIES</h1> : <span>FREEBIES</span>}
+      <section className="masthead" aria-label="Freebies Paris">
+        <Link href="/" className={`masthead-link${pinkLogo ? " masthead-link--pink" : ""}`} aria-label="Freebies, accueil">
+          {active === "home" ? <h1>FREEBIES</h1> : <span>FREEBIES</span>}
         </Link>
       </section>
 

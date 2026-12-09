@@ -29,8 +29,9 @@ export default function UpcomingPage() {
   );
 
   return (
-    <main className="editorial-shell">
-      <SiteHeader active="upcoming" size="compact" />
+    <div className="theme-upcoming">
+      <main className="editorial-shell">
+      <SiteHeader active="upcoming" />
 
       <section className="upcoming-intro" aria-label="Présentation de la page">
         <div>
@@ -134,6 +135,7 @@ export default function UpcomingPage() {
         <span>Freebies · Paris · 2026</span>
         <span>Maquette · événements, dates et marques à confirmer</span>
       </footer>
-    </main>
+      </main>
+    </div>
   );
 }

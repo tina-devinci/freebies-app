@@ -27,6 +27,9 @@ function EventPhoto({
   priority?: boolean;
 }) {
   const [unavailable, setUnavailable] = useState(!event.img);
+  const imageSizes = className === "featured-image"
+    ? "(max-width: 850px) 100vw, (max-width: 1200px) 50vw, 58vw"
+    : "(max-width: 600px) 100vw, (max-width: 850px) 50vw, (max-width: 1150px) 33vw, 25vw";
 
   if (!event.img || unavailable) {
     return (
@@ -48,7 +51,8 @@ function EventPhoto({
         alt={event.alt}
         fill
         priority={priority}
-        sizes="(max-width: 760px) 100vw, (max-width: 1200px) 50vw, 58vw"
+        sizes={imageSizes}
+        quality={90}
         className="object-cover"
         onError={() => setUnavailable(true)}
       />
@@ -126,8 +130,9 @@ export function FreebiesLanding() {
   const reservedCount = reservedIds.size;
 
   return (
-    <main className="editorial-shell">
-      <SiteHeader active="home" size="home" />
+    <div className="theme-home">
+      <main className="editorial-shell">
+      <SiteHeader active="home" />
 
       <section className="featured-section" aria-labelledby="featured-heading">
         <div className="section-heading featured-heading">
@@ -218,6 +223,7 @@ export function FreebiesLanding() {
       </section>
 
       <footer className="page-footer"><span>Freebies · Paris · 2026</span><span>Maquette · événements fictifs, photos d’illustration</span><span className="footer-reserved">{reservedCount} ticket{reservedCount === 1 ? "" : "s"} gardé{reservedCount === 1 ? "" : "s"}</span></footer>
-    </main>
+      </main>
+    </div>
   );
 }
