@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { UserRound } from "lucide-react";
 
 export type ActiveNavPage = "home" | "upcoming" | "join" | "account";
 
@@ -12,7 +13,6 @@ const NAV_ITEMS: { label: string; href: string; id: ActiveNavPage }[] = [
   { label: "Ce mois-ci", href: "/", id: "home" },
   { label: "À venir", href: "/a-venir", id: "upcoming" },
   { label: "Nous rejoindre", href: "/nous-rejoindre", id: "join" },
-  { label: "Mon compte", href: "/mon-compte", id: "account" },
 ];
 
 export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeaderProps) {
@@ -20,11 +20,22 @@ export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeade
     <>
       <header className="topline">
         <p>Tout ce qui est gratuit, autour de toi</p>
-        {topRightText ? <span>{topRightText}</span> : (
-          <a href="https://www.instagram.com/freebies.paris/" target="_blank" rel="noreferrer">
-            @freebies.paris
-          </a>
-        )}
+        <div className="topline-right">
+          {topRightText ? <span>{topRightText}</span> : (
+            <a href="https://www.instagram.com/freebies.paris/" target="_blank" rel="noreferrer">
+              @freebies.paris
+            </a>
+          )}
+          <Link
+            className={`account-icon-link${active === "account" ? " is-active" : ""}`}
+            href="/mon-compte"
+            aria-label="Mon compte"
+            aria-current={active === "account" ? "page" : undefined}
+            title="Mon compte"
+          >
+            <UserRound aria-hidden="true" strokeWidth={1.8} />
+          </Link>
+        </div>
       </header>
 
       <section className="masthead" aria-label="Freebies Paris">
