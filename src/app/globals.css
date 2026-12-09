@@ -51,6 +51,7 @@ a { color: inherit; }
 .main-nav {
   display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 2px solid var(--line);
 }
+.main-nav--account { grid-template-columns: repeat(4, 1fr); }
 .main-nav a {
   min-height: 62px; display: flex; align-items: center; justify-content: center;
   padding: 12px; font-family: var(--font-archivo), Impact, sans-serif; font-size: clamp(14px, 1.7vw, 20px);

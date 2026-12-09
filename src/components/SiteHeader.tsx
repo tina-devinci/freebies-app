@@ -44,8 +44,8 @@ export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeade
         </Link>
       </section>
 
-      <nav className="main-nav" aria-label="Navigation principale">
-        {NAV_ITEMS.map((item) => (
+      <nav className={`main-nav${active === "account" ? " main-nav--account" : ""}`} aria-label="Navigation principale">
+        {[...NAV_ITEMS, ...(active === "account" ? [{ label: "Mon compte", href: "/mon-compte", id: "account" as const }] : [])].map((item) => (
           <Link
             key={item.id}
             href={item.href}
