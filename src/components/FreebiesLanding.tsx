@@ -6,7 +6,6 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
   CATEGORY_COLORS,
   CATEGORIES,
-  DROP_OF_THE_DAY,
   EVENTS,
   EventFilter,
   PopUpEvent,
@@ -19,6 +18,24 @@ const FEATURED_EVENTS = FEATURED_IDS
   .map((id) => EVENTS.find((event) => event.id === id))
   .filter((event): event is PopUpEvent => event !== undefined);
 const FILTERS: EventFilter[] = ["Tout", ...CATEGORIES];
+const SOCIAL_VIDEOS = [
+  { title: "Rhode · café pop-up", date: "5 déc. 2026", cat: "Nourriture", img: "/images/rhode.jpg", video: "" },
+  { title: "Gisou · honey bar", date: "6 déc. 2026", cat: "Beauté", img: "/images/gisou.jpg", video: "" },
+  { title: "Bakery pop-up", date: "1 déc. 2026", cat: "Nourriture", img: "/images/bakery.jpg", video: "" },
+  { title: "Prada · photobooth parfum", date: "28 nov. 2026", cat: "Beauté", img: "/images/prada.jpg", video: "" },
+  { title: "Medicube · bar à masques", date: "22 nov. 2026", cat: "Beauté", img: "/images/medicube.jpg", video: "" },
+] as const;
+
+function distanceInMeters(distance: string) {
+  const match = distance.match(/([\d.,]+)\s*(km|m)/i);
+  if (!match) return Number.POSITIVE_INFINITY;
+  const amount = Number(match[1].replace(",", "."));
+  return match[2].toLowerCase() === "km" ? amount * 1000 : amount;
+}
+
+function formatCount(value: number) {
+  return new Intl.NumberFormat("fr-FR").format(value);
+}
 
 function EventPhoto({
   event,
@@ -108,6 +125,8 @@ export function FreebiesLanding() {
   const [activeFilter, setActiveFilter] = useState<EventFilter>("Tout");
   const [activeSlide, setActiveSlide] = useState(0);
   const [reservedIds, setReservedIds] = useState<Set<string>>(() => new Set());
+  const [showAllEvents, setShowAllEvents] = useState(false);
+  const [activeSocialSlide, setActiveSocialSlide] = useState(0);
 
   // Keep this action as the single integration point for a future reservation API.
   const reserve = (eventId: string) => {
@@ -129,15 +148,24 @@ export function FreebiesLanding() {
   const visibleEvents = EVENTS.filter(
     (event) => activeFilter === "Tout" || event.cat === activeFilter,
   );
+  const displayedEvents = showAllEvents ? visibleEvents : visibleEvents.slice(0, 8);
   const featured = FEATURED_EVENTS[activeSlide];
   const reservedCount = reservedIds.size;
+  const closestEvent = [...EVENTS].sort(
+    (first, second) => distanceInMeters(first.dist) - distanceInMeters(second.dist),
+  )[0];
+  const freebiesLeft = Math.max(
+    0,
+    EVENTS.reduce((total, event) => total + event.left, 0) - reservedCount,
+  );
+  const peopleComing = EVENTS.reduce((total, event) => total + event.coming, 0) + reservedCount;
 
   return (
     <div className="theme-home">
       <main className="editorial-shell">
       <SiteHeader active="home" />
 
-      <section className="featured-section" aria-labelledby="featured-heading">
+      {featured && <section className="featured-section" aria-labelledby="featured-heading">
         <div className="section-heading featured-heading">
           <span className="section-index">01 / À LA UNE</span>
           <h2 id="featured-heading">À la une <span>·</span> Les pop-ups du moment</h2>
@@ -166,53 +194,83 @@ export function FreebiesLanding() {
           </div>
           <button type="button" className="slider-arrow" aria-label="Événement suivant" onClick={() => setActiveSlide((activeSlide + 1) % FEATURED_EVENTS.length)}><ArrowRight size={17} /></button>
         </div>
-      </section>
+      </section>}
 
-      <section className="drop-section" id="drop" aria-labelledby="drop-heading">
-        <div className="section-heading">
-          <span className="section-index">02 / ÉDITION LIMITÉE</span>
-          <h2 id="drop-heading">Drop du jour <span>·</span> Édition limitée</h2>
+      <section className="home-stats-band" aria-label="Chiffres des pop-ups Freebies">
+        <div className="home-stats-grid">
+          <div><span>Pop-ups en ce moment</span><strong>{formatCount(EVENTS.length)}</strong></div>
+          <div><span>Cadeaux à récupérer</span><strong>{formatCount(freebiesLeft)}</strong></div>
+          <div><span>Personnes en route</span><strong>{formatCount(peopleComing)}</strong></div>
         </div>
-        <div className="drop-details">
-          <div><span>Quoi :</span><strong>{DROP_OF_THE_DAY.what}</strong></div>
-          <div><span>Quand :</span><strong>{DROP_OF_THE_DAY.when}</strong></div>
-          <div><span>Où :</span><strong>{DROP_OF_THE_DAY.where}</strong></div>
-        </div>
-        <div className="drop-band">
-          <div className="drop-stats">
-            <div><span>Attente estimée</span><strong>{DROP_OF_THE_DAY.wait} min</strong></div>
-            <div><span>Stock restant</span><strong>{Math.max(0, DROP_OF_THE_DAY.left - Number(reservedIds.has(DROP_OF_THE_DAY.id)))}</strong></div>
-            <div><span>Personnes attendues</span><strong>{DROP_OF_THE_DAY.coming + Number(reservedIds.has(DROP_OF_THE_DAY.id))}</strong></div>
-          </div>
-          <EventTicket event={DROP_OF_THE_DAY} reservedIds={reservedIds} reserve={reserve} />
-        </div>
+        {closestEvent && <a className="closest-event-ticket" href="#popups">
+          <span className="closest-ticket-main">
+            <span className="closest-ticket-kicker">FREEBIES · TICKET</span>
+            <strong>TROUVER MON POP-UP ↓</strong>
+            <span>Le plus proche est à {closestEvent.dist} ({closestEvent.title})</span>
+          </span>
+          <span className="closest-ticket-stub">
+            <span>ADMIT ONE</span>
+            <strong>FRB-{EVENTS.length}</strong>
+            <span>Freebies</span>
+          </span>
+        </a>}
       </section>
 
       <section className="popups-section" id="popups" aria-labelledby="popups-heading">
         <div className="section-heading popups-heading">
-          <div><span className="section-index">03 / À DÉCOUVRIR</span><h2 id="popups-heading">Les pop-ups du moment</h2></div>
+          <div><span className="section-index">02 / À DÉCOUVRIR</span><h2 id="popups-heading">Les pop-ups du moment</h2></div>
           <p><strong>{visibleEvents.length}</strong> événements gratuits près de toi</p>
         </div>
         <div className="filter-list" role="group" aria-label="Filtrer les événements">
-          {FILTERS.map((filter) => <button key={filter} type="button" className={activeFilter === filter ? "active" : ""} aria-pressed={activeFilter === filter} onClick={() => setActiveFilter(filter)}>{filter}</button>)}
+          {FILTERS.map((filter) => <button key={filter} type="button" className={activeFilter === filter ? "active" : ""} aria-pressed={activeFilter === filter} onClick={() => { setActiveFilter(filter); setShowAllEvents(false); }}>{filter}</button>)}
         </div>
         <div className="event-grid">
-          {visibleEvents.map((event) => {
+          {displayedEvents.map((event) => {
             const reserved = reservedIds.has(event.id);
             return (
               <article className="event-card" key={event.id}>
                 <EventPhoto event={event} className="card-image" />
                 <div className="card-content">
-                  <div className="card-meta"><span className="category-badge" style={{ backgroundColor: CATEGORY_COLORS[event.cat] }}>{event.cat}</span><span>{event.dist}</span></div>
+                  <div className="card-meta"><span className="category-badge" style={{ backgroundColor: CATEGORY_COLORS[event.cat] }}>{event.cat}</span></div>
                   <h3>{event.title}</h3>
-                  <p className="brand-line">La marque : {event.about}</p>
-                  <EventDetails event={event} />
+                  <p className="card-when">Quand : {event.when}</p>
+                  <p className="card-prize">À gagner : <strong>{event.what}</strong></p>
                   <EventStats event={event} reserved={reserved} />
                   <EventTicket event={event} reservedIds={reservedIds} reserve={reserve} compact />
                 </div>
               </article>
             );
           })}
+        </div>
+        {visibleEvents.length > 8 && <button className="show-more-events" type="button" onClick={() => setShowAllEvents((current) => !current)}>
+          {showAllEvents ? "Voir moins ↑" : `Voir plus (${visibleEvents.length - 8} autres pop-ups) ↓`}
+        </button>}
+      </section>
+
+      <section className="social-section" id="hot" aria-labelledby="social-heading">
+        <div className="section-heading social-heading">
+          <div><span className="section-index">03 / HOT ON SOCIAL</span><h2 id="social-heading">Hot on social</h2></div>
+          <p>Les meilleurs moments des pop-ups passés, en vidéo</p>
+        </div>
+        <div className="social-carousel">
+          {Array.from({ length: Math.min(2, SOCIAL_VIDEOS.length) }, (_, offset) => {
+            const video = SOCIAL_VIDEOS[(activeSocialSlide + offset) % SOCIAL_VIDEOS.length];
+            return <article className="social-card" key={`${activeSocialSlide}-${offset}`}>
+              {video.video ? <video className="social-card-media" src={video.video} controls playsInline /> : <Image className="social-card-media" src={video.img} alt={`Souvenir du pop-up ${video.title}`} fill sizes="(max-width: 600px) 44vw, 340px" />}
+              <span className="social-coming-badge">Vidéo à venir</span>
+              {!video.video && <span className="social-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>}
+              <div className="social-card-caption">
+                <strong>{video.title}</strong>
+                <span>{video.date}</span>
+                <span className="social-category" style={{ backgroundColor: CATEGORY_COLORS[video.cat] }}>{video.cat}</span>
+              </div>
+            </article>;
+          })}
+        </div>
+        <div className="social-controls">
+          <button type="button" className="slider-arrow" aria-label="Vidéo précédente" onClick={() => setActiveSocialSlide((activeSocialSlide + SOCIAL_VIDEOS.length - 1) % SOCIAL_VIDEOS.length)}><ArrowLeft size={17} /></button>
+          <span className="mono-note">{String(activeSocialSlide + 1).padStart(2, "0")} / {String(SOCIAL_VIDEOS.length).padStart(2, "0")}</span>
+          <button type="button" className="slider-arrow" aria-label="Vidéo suivante" onClick={() => setActiveSocialSlide((activeSocialSlide + 1) % SOCIAL_VIDEOS.length)}><ArrowRight size={17} /></button>
         </div>
       </section>
 

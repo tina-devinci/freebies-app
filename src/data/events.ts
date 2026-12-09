@@ -385,19 +385,3 @@ export const EVENTS: PopUpEvent[] = [
     alt: "Aucune photo fournie pour cet événement",
   },
 ];
-
-export const DROP_OF_THE_DAY: PopUpEvent = {
-  id: "drop0",
-  cat: "Drops",
-  title: "Drop sérum édition limitée",
-  about: "Un soin en série limitée, à récupérer sur place.",
-  what: "DROP SÉRUM ÉDITION LIMITÉE",
-  when: "AUJOURD'HUI 14H-18H",
-  where: "42 RUE DES MARTYRS, PARIS 9E",
-  dist: "",
-  wait: 25,
-  left: 120,
-  coming: 154,
-  code: "DRP-01",
-  alt: "",
-};
