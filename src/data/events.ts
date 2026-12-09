@@ -1,0 +1,211 @@
+export const CATEGORIES = [
+  "Drops",
+  "Beauté",
+  "Nourriture",
+  "Grande distrib",
+  "Concerts gratuits",
+  "Merch",
+] as const;
+
+export type EventCategory = (typeof CATEGORIES)[number];
+export type EventFilter = "Tout" | EventCategory;
+
+export interface PopUpEvent {
+  id: string;
+  cat: EventCategory;
+  title: string;
+  about: string;
+  what: string;
+  when: string;
+  where: string;
+  dist: string;
+  wait: number;
+  left: number;
+  coming: number;
+  code: string;
+  img?: string;
+  alt: string;
+}
+
+export const CATEGORY_COLORS: Record<EventCategory, string> = {
+  Beauté: "#FFB7D5",
+  Nourriture: "#FFE27A",
+  "Grande distrib": "#C9F27A",
+  "Concerts gratuits": "#9EC2FF",
+  Merch: "#F2E6C9",
+  Drops: "#FF8FC0",
+};
+
+export const EVENTS: PopUpEvent[] = [
+  {
+    id: "skin2",
+    cat: "Beauté",
+    title: "Medicube · bar à masques",
+    about: "skincare coréenne, masques et soins anti-pores",
+    what: "Mini masque offert",
+    when: "Samedi · 14h-18h",
+    where: "Forum des Halles, 1er",
+    dist: "900 m",
+    wait: 25,
+    left: 60,
+    coming: 48,
+    code: "SKN-30",
+    img: "/images/medicube.jpg",
+    alt: "Pop-up rose Medicube installé dans un centre commercial",
+  },
+  {
+    id: "prada1",
+    cat: "Beauté",
+    title: "Prada · photobooth parfum",
+    about: "maison de mode italienne, parfums et beauté",
+    what: "Photo souvenir + échantillon de parfum",
+    when: "Jeudi · 12h-20h",
+    where: "Faubourg Saint-Honoré, 8e",
+    dist: "2,1 km",
+    wait: 30,
+    left: 150,
+    coming: 132,
+    code: "PRD-08",
+    img: "/images/prada.jpg",
+    alt: "Pop-up parfum Prada devant une boutique parisienne",
+  },
+  {
+    id: "rhode1",
+    cat: "Nourriture",
+    title: "Rhode · café pop-up",
+    about: "skincare et soins des lèvres",
+    what: "1 pâtisserie + 1 café offerts",
+    when: "Samedi · 10h-16h",
+    where: "Le Marais, 3e",
+    dist: "1,5 km",
+    wait: 35,
+    left: 90,
+    coming: 176,
+    code: "RHD-14",
+    img: "/images/rhode.jpg",
+    alt: "Café et pâtisserie servis sur le comptoir bleu Rhode",
+  },
+  {
+    id: "gisou1",
+    cat: "Beauté",
+    title: "Gisou · honey bar",
+    about: "soins des cheveux au miel",
+    what: "Mini huile capillaire offerte",
+    when: "Dimanche · 11h-18h",
+    where: "Galerie Vivienne, 2e",
+    dist: "1,2 km",
+    wait: 20,
+    left: 70,
+    coming: 58,
+    code: "GSU-02",
+    img: "/images/gisou.jpg",
+    alt: "Décor floral et doré du honey bar Gisou",
+  },
+  {
+    id: "food1",
+    cat: "Nourriture",
+    title: "Bakery pop-up",
+    about: "boulangerie artisanale de quartier",
+    what: "1 croissant offert",
+    when: "Aujourd'hui · jusqu'à 17h45",
+    where: "Rue Lorette, 9e",
+    dist: "790 m",
+    wait: 5,
+    left: 9,
+    coming: 21,
+    code: "FOD-03",
+    img: "/images/bakery.jpg",
+    alt: "Affiche illustrée d'un pop-up de boulangerie et de croissants",
+  },
+  {
+    id: "drop1",
+    cat: "Drops",
+    title: "Drop sneakers capsule",
+    about: "marque de sneakers à préciser",
+    what: "50 paires offertes aux premiers",
+    when: "Samedi · 11h-13h",
+    where: "Studio Oberkampf, 11e",
+    dist: "1,4 km",
+    wait: 40,
+    left: 50,
+    coming: 212,
+    code: "DRP-07",
+    alt: "Aucune photo fournie pour cet événement",
+  },
+  {
+    id: "skin1",
+    cat: "Beauté",
+    title: "Fluide solaire SPF50+",
+    about: "marque de soins solaires à préciser",
+    what: "Échantillon offert",
+    when: "Aujourd'hui · jusqu'à 20h",
+    where: "Labo Solaire, Paris 9e",
+    dist: "480 m",
+    wait: 10,
+    left: 11,
+    coming: 34,
+    code: "SKN-12",
+    alt: "Aucune photo fournie pour cet événement",
+  },
+  {
+    id: "gd1",
+    cat: "Grande distrib",
+    title: "Panier découverte",
+    about: "enseigne de supermarché à préciser",
+    what: "1 panier de produits offerts",
+    when: "Mercredi · 10h-19h",
+    where: "Marché Central, 11e",
+    dist: "1,1 km",
+    wait: 15,
+    left: 200,
+    coming: 96,
+    code: "GDS-21",
+    alt: "Aucune photo fournie pour cet événement",
+  },
+  {
+    id: "live1",
+    cat: "Concerts gratuits",
+    title: "Live acoustique sur le toit",
+    about: "artistes à annoncer",
+    what: "Concert gratuit",
+    when: "Vendredi · 19h-21h",
+    where: "Rooftop du Marais",
+    dist: "1,8 km",
+    wait: 20,
+    left: 300,
+    coming: 187,
+    code: "LIV-19",
+    alt: "Aucune photo fournie pour cet événement",
+  },
+  {
+    id: "merch1",
+    cat: "Merch",
+    title: "Tote bag de lancement",
+    about: "marque de mode à préciser",
+    what: "Tote bag offert",
+    when: "Jeudi · 12h-18h",
+    where: "Boutique Studio, Le Marais",
+    dist: "1,6 km",
+    wait: 15,
+    left: 80,
+    coming: 63,
+    code: "MRC-05",
+    alt: "Aucune photo fournie pour cet événement",
+  },
+];
+
+export const DROP_OF_THE_DAY: PopUpEvent = {
+  id: "drop0",
+  cat: "Drops",
+  title: "Drop sérum édition limitée",
+  about: "Un soin en série limitée, à récupérer sur place.",
+  what: "DROP SÉRUM ÉDITION LIMITÉE",
+  when: "AUJOURD'HUI 14H-18H",
+  where: "42 RUE DES MARTYRS, PARIS 9E",
+  dist: "",
+  wait: 25,
+  left: 120,
+  coming: 154,
+  code: "DRP-01",
+  alt: "",
+};

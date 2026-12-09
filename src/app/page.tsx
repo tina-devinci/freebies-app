@@ -1,5 +1,5 @@
-import { FreebiesApp } from "@/components/FreebiesApp";
+import { FreebiesLanding } from "@/components/FreebiesLanding";
 
 export default function HomePage() {
-  return <FreebiesApp />;
+  return <FreebiesLanding />;
 }

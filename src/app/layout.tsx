@@ -1,34 +1,35 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Caveat, JetBrains_Mono } from "next/font/google";
+import { Archivo_Black, Modak, Space_Mono } from "next/font/google";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const archivoBlack = Archivo_Black({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  variable: "--font-archivo",
+  weight: "400",
   display: "swap",
 });
 
-const caveat = Caveat({
+const modak = Modak({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-caveat",
+  weight: "400",
+  variable: "--font-modak",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const spaceMono = Space_Mono({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  weight: ["400", "700"],
+  variable: "--font-space-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Freebies — La carte de tout ce qui est gratuit autour de toi",
+  title: "Freebies Paris — Pop-ups gratuits & tickets à détacher",
   description:
-    "Échantillons, pop-ups, dégustations et musées gratuits autour de toi en ce moment. Demande ton freebie en un clic selon ton profil.",
+    "Les pop-ups, drops et événements gratuits autour de toi. Détache ton ticket pour réserver ta place et aider les marques à s'organiser.",
   openGraph: {
-    title: "Freebies — Tout ce qui est gratuit autour de toi, en ce moment",
-    description:
-      "La carte en direct des échantillons, pop-ups café, dégustations et musées gratuits près de chez toi.",
+    title: "Freebies Paris — Tout ce qui est gratuit, autour de toi",
+    description: "Pop-ups, drops, beauté, food, concerts gratuits et merch à Paris.",
     type: "website",
     locale: "fr_FR",
   },
@@ -42,11 +43,9 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${jakarta.variable} ${caveat.variable} ${jetbrainsMono.variable}`}
+      className={`${archivoBlack.variable} ${modak.variable} ${spaceMono.variable}`}
     >
-      <body className="min-h-screen antialiased text-ink bg-canvas">
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
