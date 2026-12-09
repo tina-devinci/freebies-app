@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
-import { UserRound } from "lucide-react";
+import { Menu, UserRound, X } from "lucide-react";
+import { useState } from "react";
 
 export type ActiveNavPage = "home" | "upcoming" | "join" | "account";
 
@@ -16,6 +19,8 @@ const NAV_ITEMS: { label: string; href: string; id: ActiveNavPage }[] = [
 ];
 
 export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeaderProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <>
       <header className="topline">
@@ -35,6 +40,16 @@ export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeade
           >
             <UserRound aria-hidden="true" strokeWidth={1.8} />
           </Link>
+          <button
+            className="mobile-menu-toggle"
+            type="button"
+            aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            aria-expanded={menuOpen}
+            aria-controls="main-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
         </div>
       </header>
 
@@ -44,12 +59,17 @@ export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeade
         </Link>
       </section>
 
-      <nav className={`main-nav${active === "account" ? " main-nav--account" : ""}`} aria-label="Navigation principale">
+      <nav
+        id="main-navigation"
+        className={`main-nav${active === "account" ? " main-nav--account" : ""}${menuOpen ? " is-open" : ""}`}
+        aria-label="Navigation principale"
+      >
         {[...NAV_ITEMS, ...(active === "account" ? [{ label: "Mon compte", href: "/mon-compte", id: "account" as const }] : [])].map((item) => (
           <Link
             key={item.id}
             href={item.href}
             aria-current={active === item.id ? "page" : undefined}
+            onClick={() => setMenuOpen(false)}
           >
             {item.label}
           </Link>
