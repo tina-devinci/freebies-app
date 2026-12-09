@@ -1,0 +1,45 @@
+import Link from "next/link";
+
+export type ActiveNavPage = "home" | "upcoming" | "join";
+
+interface SiteHeaderProps {
+  active: ActiveNavPage;
+  size?: "home" | "compact";
+}
+
+const NAV_ITEMS: { label: string; href: string; id: ActiveNavPage }[] = [
+  { label: "Ce mois-ci", href: "/", id: "home" },
+  { label: "À venir", href: "/a-venir", id: "upcoming" },
+  { label: "Nous rejoindre", href: "/nous-rejoindre", id: "join" },
+];
+
+export function SiteHeader({ active, size = "compact" }: SiteHeaderProps) {
+  return (
+    <>
+      <header className="topline">
+        <p>Tout ce qui est gratuit, autour de toi</p>
+        <a href="https://www.instagram.com/freebies.paris/" target="_blank" rel="noreferrer">
+          @freebies.paris
+        </a>
+      </header>
+
+      <section className={`masthead masthead--${size}`} aria-label="Freebies Paris">
+        <Link href="/" className="masthead-link" aria-label="Freebies, accueil">
+          {size === "home" ? <h1>FREEBIES</h1> : <span>FREEBIES</span>}
+        </Link>
+      </section>
+
+      <nav className="main-nav" aria-label="Navigation principale">
+        {NAV_ITEMS.map((item) => (
+          <Link
+            key={item.id}
+            href={item.href}
+            aria-current={active === item.id ? "page" : undefined}
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+    </>
+  );
+}

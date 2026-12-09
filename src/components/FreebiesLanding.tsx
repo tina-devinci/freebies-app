@@ -12,6 +12,7 @@ import {
   PopUpEvent,
 } from "@/data/events";
 import { Ticket } from "./Ticket";
+import { SiteHeader } from "./SiteHeader";
 
 const FEATURED_EVENTS = EVENTS.slice(0, 5);
 const FILTERS: EventFilter[] = ["Tout", ...CATEGORIES];
@@ -126,20 +127,7 @@ export function FreebiesLanding() {
 
   return (
     <main className="editorial-shell">
-      <header className="topline">
-        <p>Tout ce qui est gratuit, autour de toi</p>
-        <a href="https://www.instagram.com/freebies.paris/" target="_blank" rel="noreferrer">@freebies.paris</a>
-      </header>
-
-      <section className="masthead" aria-label="Freebies Paris">
-        <h1>FREEBIES</h1>
-      </section>
-
-      <nav className="main-nav" aria-label="Navigation principale">
-        <a href="#drop">Le drop</a>
-        <a href="#popups">Les pop-ups</a>
-        <a href="#comment">Comment ça marche</a>
-      </nav>
+      <SiteHeader active="home" size="home" />
 
       <section className="featured-section" aria-labelledby="featured-heading">
         <div className="section-heading featured-heading">
