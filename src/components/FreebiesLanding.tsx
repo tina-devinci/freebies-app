@@ -14,7 +14,10 @@ import {
 import { Ticket } from "./Ticket";
 import { SiteHeader } from "./SiteHeader";
 
-const FEATURED_EVENTS = EVENTS.slice(0, 5);
+const FEATURED_IDS = ["org1", "nin1", "audi1", "tei1", "race1", "rhode1", "vin1", "skin2", "pur1"];
+const FEATURED_EVENTS = FEATURED_IDS
+  .map((id) => EVENTS.find((event) => event.id === id))
+  .filter((event): event is PopUpEvent => event !== undefined);
 const FILTERS: EventFilter[] = ["Tout", ...CATEGORIES];
 
 function EventPhoto({
@@ -138,7 +141,7 @@ export function FreebiesLanding() {
         <div className="section-heading featured-heading">
           <span className="section-index">01 / À LA UNE</span>
           <h2 id="featured-heading">À la une <span>·</span> Les pop-ups du moment</h2>
-          <span className="mono-note">{String(activeSlide + 1).padStart(2, "0")} / 05</span>
+          <span className="mono-note">{String(activeSlide + 1).padStart(2, "0")} / {String(FEATURED_EVENTS.length).padStart(2, "0")}</span>
         </div>
 
         <div className="featured-grid" aria-live="polite">
