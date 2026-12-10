@@ -154,9 +154,9 @@ export function AccountPage() {
               Ta catégorie préférée : <strong>{topCategory ?? "—"}</strong>
               {!pseudo && <><span>·</span> Mode visiteur : entre ton nom pour rattacher tes tickets</>}
             </p>
-            {(pseudo || editingPseudo) && (
-              <button type="button" className="account-pseudo-toggle" onClick={() => setEditingPseudo((value) => !value)}>
-                {editingPseudo ? "Annuler" : pseudo ? "Changer de nom" : "Choisir un nom"}
+            {pseudo && !editingPseudo && (
+              <button type="button" className="account-pseudo-toggle" onClick={() => setEditingPseudo(true)}>
+                Changer de nom
               </button>
             )}
             {(!pseudo || editingPseudo) && (
@@ -167,6 +167,7 @@ export function AccountPage() {
                 <PseudoForm
                   initial={pseudo ?? ""}
                   submitLabel={pseudo ? "Valider le nouveau nom" : "C’est parti"}
+                  onCancel={pseudo && editingPseudo ? () => setEditingPseudo(false) : undefined}
                   onSubmit={(value) => { savePseudo(value); setEditingPseudo(false); }}
                 />
               </div>

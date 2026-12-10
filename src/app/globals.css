@@ -369,12 +369,14 @@ a { color: inherit; }
 .pseudo-form { display: grid; gap: 8px; max-width: 460px; }
 .pseudo-form label { font: 10px var(--font-space-mono), monospace; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
 .pseudo-form-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.pseudo-form input { flex: 1; min-width: 200px; min-height: 44px; padding: 10px 12px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font: 12px var(--font-space-mono), monospace; }
+.pseudo-form input { flex: 1; width: 100%; min-width: 200px; min-height: 44px; padding: 10px 12px; border: 2px solid var(--ink); background: #fff; color: var(--ink); font: 12px var(--font-space-mono), monospace; }
 .pseudo-form input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pseudo-form button { padding: 12px 18px; border: 0; border-radius: 99px; background: var(--ink); color: var(--paper); font: 11px var(--font-space-mono), monospace; cursor: pointer; transition: background .2s; }
 .pseudo-form button:hover { background: var(--accent); }
 .pseudo-hint, .pseudo-error { margin: 0; font: 10px/1.5 var(--font-space-mono), monospace; }
 .pseudo-error { color: var(--accent); }
+.pseudo-cancel { padding: 12px 18px; border: 1px solid var(--ink); border-radius: 99px; background: transparent; font: 10px var(--font-space-mono), monospace; cursor: pointer; transition: background .2s, color .2s; }
+.pseudo-cancel:hover { background: var(--ink); color: var(--paper); }
 .pseudo-note { margin: 0; font: 11px/1.6 var(--font-space-mono), monospace; color: var(--muted); }
 .account-pseudo-toggle { padding: 8px 14px; border: 1px solid var(--ink); border-radius: 99px; background: transparent; color: var(--ink); font: 10px var(--font-space-mono), monospace; cursor: pointer; }
 .account-pseudo-toggle:hover { background: var(--ink); color: var(--paper); }

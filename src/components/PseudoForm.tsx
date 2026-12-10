@@ -5,10 +5,11 @@ import { useState } from "react";
 interface PseudoFormProps {
   initial?: string;
   submitLabel?: string;
+  onCancel?: () => void;
   onSubmit: (pseudo: string) => void;
 }
 
-export function PseudoForm({ initial = "", submitLabel = "C'est parti", onSubmit }: PseudoFormProps) {
+export function PseudoForm({ initial = "", submitLabel = "C'est parti", onCancel, onSubmit }: PseudoFormProps) {
   const [value, setValue] = useState(initial);
   const [error, setError] = useState<string | null>(null);
 
@@ -27,16 +28,21 @@ export function PseudoForm({ initial = "", submitLabel = "C'est parti", onSubmit
       }}
     >
       <label htmlFor="pseudo-input">Ton nom</label>
+      <input
+        id="pseudo-input"
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        placeholder="ex. Léa, titi-du-9e…"
+        maxLength={24}
+        autoComplete="nickname"
+      />
       <div className="pseudo-form-row">
-        <input
-          id="pseudo-input"
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
-          placeholder="ex. Léa, titi-du-9e…"
-          maxLength={24}
-          autoComplete="nickname"
-        />
         <button type="submit">{submitLabel}</button>
+        {onCancel && (
+          <button type="button" className="pseudo-cancel" onClick={onCancel}>
+            Annuler
+          </button>
+        )}
       </div>
       {error
         ? <p className="pseudo-error" role="alert">{error}</p>
