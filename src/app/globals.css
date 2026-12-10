@@ -527,7 +527,7 @@ a { color: inherit; }
   .mobile-menu-toggle { width: 44px; height: 44px; display: inline-flex; flex: 0 0 44px; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
   .mobile-menu-toggle svg { width: 21px; height: 21px; }
   .mobile-menu-toggle:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .masthead-link h1, .masthead-link > span { font-size: clamp(56px, 15vw, 84px); }
+  .masthead-link h1, .masthead-link > span { font-size: clamp(30px, 14.5vw, 84px); }
   .main-nav { display: none; grid-template-columns: 1fr; border-bottom: 0; }
   .main-nav.is-open { display: grid; border-bottom: 2px solid var(--line); }
   .main-nav--account { grid-template-columns: 1fr; }
