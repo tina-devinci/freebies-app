@@ -140,10 +140,34 @@ export function FreebiesLanding() {
       <main className="editorial-shell">
         <SiteHeader active="home" />
 
-        {featured && (
+          <section className="appli-section" id="appli" aria-labelledby="appli-heading">
+          <span className="section-index appli-index">01 / L’APPLI</span>
+          <div className="appli-band">
+            <video className="appli-video" src="/videos/freebies-app-motion.mp4" autoPlay muted loop playsInline controls />
+            <div className="appli-copy">
+              <span className="appli-kicker">L’appli Freebies</span>
+              <h2 id="appli-heading">Le gratuit,<br />dans ta poche.</h2>
+              <p className="appli-text">Télécharge l’appli : tu vois les pop-ups autour de toi, tu détaches ton ticket, tu y vas.</p>
+              <div className="appli-stores">
+                <a href="#">App Store</a>
+                <a href="#">Google Play</a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="how-section" id="comment" aria-label="Comment ça marche">
+          <div className="how-grid">
+            <article><h3>01 Tu repères</h3></article>
+            <article><h3>02 Tu détaches ton ticket</h3></article>
+            <article><h3>03 Tu y vas</h3></article>
+          </div>
+        </section>
+
+      {featured && (
           <section className="featured-section" aria-labelledby="featured-heading">
             <div className="section-heading featured-heading">
-              <span className="section-index">01 / À LA UNE</span>
+              <span className="section-index">02 / À LA UNE</span>
               <h2 id="featured-heading">À la une <span>·</span> Les pop-ups du moment</h2>
               <span className="mono-note">{String(activeSlide + 1).padStart(2, "0")} / {String(FEATURED_EVENTS.length).padStart(2, "0")}</span>
             </div>
@@ -178,7 +202,7 @@ export function FreebiesLanding() {
 
         <section className="popups-section" id="popups" aria-labelledby="popups-heading">
           <div className="section-heading popups-heading">
-            <div><span className="section-index">02 / À DÉCOUVRIR</span><h2 id="popups-heading">Les pop-ups du moment</h2></div>
+            <div><span className="section-index">03 / À DÉCOUVRIR</span><h2 id="popups-heading">Les pop-ups du moment</h2></div>
           </div>
           <div className="filter-list" role="group" aria-label="Filtrer les événements">
             {FILTERS.map((filter) => <button key={filter} type="button" className={activeFilter === filter ? "active" : ""} aria-pressed={activeFilter === filter} onClick={() => { setActiveFilter(filter); setShowAllEvents(false); }}>{filter}</button>)}
@@ -210,22 +234,6 @@ export function FreebiesLanding() {
           )}
         </section>
 
-        <section className="appli-section" id="appli" aria-labelledby="appli-heading">
-          <span className="section-index appli-index">03 / L’APPLI</span>
-          <div className="appli-band">
-            <video className="appli-video" src="/videos/freebies-app-motion.mp4" autoPlay muted loop playsInline />
-            <div className="appli-copy">
-              <span className="appli-kicker">L’appli Freebies</span>
-              <h2 id="appli-heading">Le gratuit,<br />dans ta poche.</h2>
-              <p className="appli-text">Télécharge l’appli : tu vois les pop-ups autour de toi, tu détaches ton ticket, tu y vas.</p>
-              <div className="appli-stores">
-                <a href="#">App Store</a>
-                <a href="#">Google Play</a>
-              </div>
-            </div>
-          </div>
-        </section>
-
         <section className="social-section" id="hot" aria-labelledby="social-heading">
           <div className="section-heading social-heading">
             <div><span className="section-index">04 / HOT ON SOCIAL</span><h2 id="social-heading">Hot on social</h2></div>
@@ -241,14 +249,6 @@ export function FreebiesLanding() {
                 <h3 className="social-title">{video.title}</h3>
               </article>
             ))}
-          </div>
-        </section>
-
-        <section className="how-section" id="comment" aria-label="Comment ça marche">
-          <div className="how-grid">
-            <article><h3>01 Tu repères</h3></article>
-            <article><h3>02 Tu détaches ton ticket</h3></article>
-            <article><h3>03 Tu y vas</h3></article>
           </div>
         </section>
 

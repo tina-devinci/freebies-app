@@ -80,4 +80,34 @@ export const UPCOMING_EVENTS: UpcomingEvent[] = [
     title: "Concert gratuit de printemps", what: "Live en plein air", where: "Paris 19e",
     about: "artistes à annoncer", opens: "20 mars", fans: 388, code: "MAR-04",
   },
+  {
+    id: "j5", month: "Janvier", dow: "Jeu", day: 14, cat: "Beauté", hours: "10h-18h",
+    title: "Atelier botanique · soins plantes", what: "Mini plante offerte aux premiers inscrits", where: "Paris 10e",
+    about: "jardinerie urbaine à annoncer", opens: "7 janv.", fans: 142, code: "JAN-05",
+  },
+  {
+    id: "j6", month: "Janvier", dow: "Ven", day: 22, cat: "Concerts gratuits", hours: "20h-23h",
+    title: "Concert acoustique de mi-janvier", what: "Live gratuit + bon d’achat offerts", where: "Paris 18e",
+    about: "collectif musical à annoncer", opens: "15 janv.", fans: 208, code: "JAN-06",
+  },
+  {
+    id: "f5", month: "Février", dow: "Jeu", day: 18, cat: "Drops", hours: "18h-22h",
+    title: "Club vinyle · disco box", what: "Disco box collectorisée pour les 50 premiers", where: "Canal Saint-Martin, 10e",
+    about: "sélection vinyles à annoncer", opens: "11 févr.", fans: 173, code: "FEV-05",
+  },
+  {
+    id: "f6", month: "Février", dow: "Sam", day: 27, cat: "Nourriture", hours: "11h-15h",
+    title: "Brunch cheesecake & café", what: "1 cheesecake offert par ticket Freebies", where: "Batignolles, 17e",
+    about: "pâtisserie française à annoncer", opens: "20 févr.", fans: 265, code: "FEV-06",
+  },
+  {
+    id: "m5", month: "Mars", dow: "Ven", day: 5, cat: "Merch", hours: "12h-19h",
+    title: "Casquette Club · drop merch", what: "Casquette brodée pour les 100 premiers", where: "Paris 11e",
+    about: "maison de mode à annoncer", opens: "26 févr.", fans: 129, code: "MAR-05",
+  },
+  {
+    id: "m6", month: "Mars", dow: "Dim", day: 14, cat: "Beauté", hours: "11h-19h",
+    title: "Pop-up maquillage sur mesure", what: "Essai personnalisé + mini gloss offerts", where: "Forum des Halles, 1er",
+    about: "maison de beauté à annoncer", opens: "7 mars", fans: 187, code: "MAR-06",
+  },
 ];

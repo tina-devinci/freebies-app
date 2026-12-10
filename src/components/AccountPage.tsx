@@ -98,7 +98,7 @@ function GumMachine({ tickets }: { tickets: TicketSnapshot[] }) {
       </div>
       <figcaption>
         <strong>Ta machine à freebies</strong>
-        <span>{tickets.length} boule{tickets.length === 1 ? "" : "s"} = autant de freebie{tickets.length === 1 ? "" : "s"} détaché{tickets.length === 1 ? "" : "s"}</span>
+        <span>1 boule = 1 événement à venir</span>
       </figcaption>
     </figure>
   );

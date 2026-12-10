@@ -27,7 +27,12 @@ export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeade
         <p>Tout ce qui est gratuit, autour de toi</p>
         <div className="topline-right">
           {topRightText ? <span>{topRightText}</span> : (
-            <a href="https://www.instagram.com/freebies.paris/" target="_blank" rel="noreferrer">
+            <a className="insta-link" href="https://www.instagram.com/freebies.paris/" target="_blank" rel="noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4.2" />
+                <circle cx="17.1" cy="6.9" r="1.15" fill="currentColor" stroke="none" />
+              </svg>
               @freebies.paris
             </a>
           )}
@@ -39,6 +44,7 @@ export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeade
             title="Mon compte"
           >
             <UserRound aria-hidden="true" strokeWidth={1.8} />
+            <span className="account-icon-label">Mon compte</span>
           </Link>
           <button
             className="mobile-menu-toggle"
