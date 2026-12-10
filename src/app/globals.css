@@ -517,18 +517,15 @@ a { color: inherit; }
   .month-heading { align-items: flex-start; flex-direction: column; gap: 6px; margin-top: 21px; }
   .month-heading h2 { font-size: clamp(46px, 14vw, 70px); }
   .month-heading p { margin: 0 0 2px; }
-  .upcoming-event-row { grid-template-columns: 116px minmax(0, 1fr); gap: 14px; padding: 14px 0; align-items: start; }
+  .upcoming-event-row { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 14px 0; align-items: start; }
   .upcoming-date { grid-column: 1; grid-row: 1; width: 100%; height: 96px; }
   .upcoming-date strong { font-size: 36px; }
-  .upcoming-event-info { grid-column: 2; grid-row: 1 / span 2; }
+  .upcoming-event-info { grid-column: 2; grid-row: 1; }
   .upcoming-event-meta { font-size: 9px; }
   .upcoming-what { font-size: 10px; }
   .upcoming-event-info .brand-line { margin-top: 4px; font-size: 10px; }
-  .upcoming-alert { grid-column: 1; grid-row: 2; }
-  .upcoming-alert .event-ticket { flex-direction: column; }
-  .upcoming-alert .ticket-main { height: auto; min-height: 64px; width: 100%; border-right: 0; border-bottom: 2px dashed var(--accent); border-radius: 12px 12px 0 0; }
-  .upcoming-alert .ticket-stub { height: auto; min-height: 52px; width: 100%; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; border-left: 0; border-top: 0; border-radius: 0 0 12px 12px; padding: 8px 10px; }
-  .upcoming-alert .stub-brand { display: none; }
+  .upcoming-alert { grid-column: 1 / -1; grid-row: 2; }
+  .upcoming-alert .ticket-main, .upcoming-alert .ticket-stub { height: 72px; }
   .upcoming-alert .ticket-action { font-size: 14px; }
   .upcoming-event-info h3 { font-size: 18px; }
   .organizer-callout { align-items: flex-start; flex-direction: column; gap: 18px; margin-top: 24px; padding: 22px 18px; }
