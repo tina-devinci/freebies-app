@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Menu, UserRound, X } from "lucide-react";
 import { useState } from "react";
 
-export type ActiveNavPage = "home" | "upcoming" | "join" | "account";
+export type ActiveNavPage = "home" | "upcoming" | "join" | "shop" | "account";
 
 interface SiteHeaderProps {
   active: ActiveNavPage;
@@ -15,6 +15,7 @@ interface SiteHeaderProps {
 const NAV_ITEMS: { label: string; href: string; id: ActiveNavPage }[] = [
   { label: "Ce mois-ci", href: "/", id: "home" },
   { label: "À venir", href: "/a-venir", id: "upcoming" },
+  { label: "Boutique", href: "/boutique", id: "shop" },
   { label: "Nous rejoindre", href: "/nous-rejoindre", id: "join" },
 ];
 
