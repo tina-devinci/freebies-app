@@ -31,11 +31,13 @@ export interface FreebiesStore {
   pseudo: string | null;
   tickets: TicketSnapshot[];
   alerts: AlertSnapshot[];
+  favs: string[];
 }
 
 const PSEUDO_KEY = "freebies.pseudo";
 const TICKETS_KEY = "freebies.tickets";
 const ALERTS_KEY = "freebies.alerts";
+const FAVS_KEY = "freebies.favs";
 export const VISITOR_BUCKET = "";
 
 type BucketMap<T> = Record<string, T[]>;
@@ -73,6 +75,7 @@ export function readStore(): FreebiesStore {
     pseudo: bucketKey(pseudo) === VISITOR_BUCKET ? null : key,
     tickets: readJson<BucketMap<TicketSnapshot>>(TICKETS_KEY)?.[key] ?? [],
     alerts: readJson<BucketMap<AlertSnapshot>>(ALERTS_KEY)?.[key] ?? [],
+    favs: readJson<BucketMap<string>>(FAVS_KEY)?.[key] ?? [],
   };
 }
 
@@ -114,6 +117,10 @@ export function savePseudo(raw: string) {
     writeJson(TICKETS_KEY, mergeIntoBucket(tickets, pseudo));
     const alerts = readJson<BucketMap<AlertSnapshot>>(ALERTS_KEY) ?? {};
     writeJson(ALERTS_KEY, mergeIntoBucket(alerts, pseudo));
+    const favs = readJson<BucketMap<string>>(FAVS_KEY) ?? {};
+    const migratedFavs = [...new Set([...(favs[pseudo] ?? []), ...(favs[VISITOR_BUCKET] ?? [])])];
+    delete favs[VISITOR_BUCKET];
+    writeJson(FAVS_KEY, { ...favs, [pseudo]: migratedFavs });
   }
   window.localStorage.setItem(PSEUDO_KEY, pseudo);
   announce();
@@ -136,6 +143,15 @@ export function removeTicket(id: string) {
   const map = readJson<BucketMap<TicketSnapshot>>(TICKETS_KEY) ?? {};
   map[key] = (map[key] ?? []).filter((ticket) => ticket.id !== id);
   writeJson(TICKETS_KEY, map);
+}
+
+export function toggleFavorite(id: string) {
+  if (typeof window === "undefined") return;
+  const key = bucketKey(window.localStorage.getItem(PSEUDO_KEY));
+  const map = readJson<BucketMap<string>>(FAVS_KEY) ?? {};
+  const current = map[key] ?? [];
+  map[key] = current.includes(id) ? current.filter((item) => item !== id) : [...current, id];
+  writeJson(FAVS_KEY, map);
 }
 
 export function toggleAlert(source: Omit<AlertSnapshot, "savedAt">) {

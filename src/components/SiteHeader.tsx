@@ -15,7 +15,7 @@ interface SiteHeaderProps {
 const NAV_ITEMS: { label: string; href: string; id: ActiveNavPage }[] = [
   { label: "Ce mois-ci", href: "/", id: "home" },
   { label: "À venir", href: "/a-venir", id: "upcoming" },
-  { label: "Boutique", href: "/boutique", id: "shop" },
+  { label: "Merch", href: "/boutique", id: "shop" },
   { label: "Nous rejoindre", href: "/nous-rejoindre", id: "join" },
 ];
 

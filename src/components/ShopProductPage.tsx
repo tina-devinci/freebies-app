@@ -2,12 +2,23 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { Heart } from "lucide-react";
 import { useState } from "react";
 import { SiteHeader } from "./SiteHeader";
 import type { ShopProduct } from "@/data/shop";
+import { toggleFavorite, useFreebiesStore } from "@/lib/store";
+
+// petite pile quotidienne déterministe : la même journée affiche le même stock
+function dayStock(id: string) {
+  const day = new Date().toISOString().slice(0, 10);
+  const seed = [...`${id}-${day}`].reduce((total, char) => total + char.charCodeAt(0), 0);
+  return 5 + (seed % 21);
+}
 
 export function ShopProductPage({ product }: { product: ShopProduct }) {
   const [shot, setShot] = useState(0);
+  const { favs } = useFreebiesStore();
+  const isFav = favs.includes(product.id);
   const colorLinkedToShots = product.images.length === product.colors.length && product.images.length > 1;
   const sheet = product.sheet;
   // une seule image = une planche grille : chaque coloris est découpé dans sa case
@@ -71,7 +82,18 @@ export function ShopProductPage({ product }: { product: ShopProduct }) {
           <div className="shop-info">
             <span className="section-index">La boutique · merch Freebies</span>
             <h1 id="shop-product-title">{product.name}</h1>
-            <p className="shop-price">{product.price} €</p>
+            <div className="shop-price-row">
+              <p className="shop-price">{product.price} €</p>
+              <button
+                type="button"
+                className={`shop-fav-pill${isFav ? " is-on" : ""}`}
+                aria-pressed={isFav}
+                onClick={() => toggleFavorite(product.id)}
+              >
+                <Heart size={15} fill={isFav ? "currentColor" : "none"} aria-hidden="true" />
+                {isFav ? "Dans tes favoris" : "Sauvegarder en favori"}
+              </button>
+            </div>
             <p className="shop-description">{product.description}</p>
 
             <div className="shop-colors-block">
@@ -96,12 +118,10 @@ export function ShopProductPage({ product }: { product: ShopProduct }) {
               {product.details.map((line) => <li key={line}>{line}</li>)}
             </ul>
 
-            <div className="shop-cta-row">
-              <a className="shop-btn" href="https://www.instagram.com/freebies.paris/" target="_blank" rel="noreferrer">
-                Commander via Instagram <span aria-hidden="true">↗</span>
-              </a>
+            <div className="shop-stand-note" role="note">
+              <strong>{dayStock(product.id)} pièces du jour</strong>
+              <span>Disponibles exclusivement sur le stand Freebies — premier arrivé, premier servi. Retours acceptés 30 jours avec le ticket.</span>
             </div>
-            <p className="shop-note">Retrait gratuit lors des pop-ups ou expédition sous 5 jours · retours acceptés 30 jours.</p>
           </div>
         </section>
 

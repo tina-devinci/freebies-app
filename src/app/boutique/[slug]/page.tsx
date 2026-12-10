@@ -12,8 +12,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const product = SHOP_PRODUCTS.find((item) => item.id === slug);
   if (!product) return {};
   return {
-    title: `${product.name} — La boutique Freebies`,
-    description: product.description.slice(0, 140),
+    title: `${product.name} — Merch Freebies`,
+    description: `${product.description.slice(0, 120)}… Disponible sur le stand Freebies.`,
   };
 }
 
