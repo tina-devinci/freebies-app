@@ -10,13 +10,10 @@ export function ShopLocked() {
         <SiteHeader />
         <section aria-labelledby="shop-locked-title">
           <span className="section-index">Merch · accès restreint</span>
-          <h2 id="shop-locked-title">Espace réservé</h2>
-          <p>
-            Le merch se révèle seulement à certain·es : l’équipe décide qui voit les pièces du stand.
-            Tu ne fais pas partie de la liste ? Va chasser des pop-ups gratuits, c’est là que tout commence.
-          </p>
+          <h2 id="shop-locked-title">Oups ! Cet espace est réservé</h2>
+          <p>Le merch Freebies se révèle seulement aux comptes sélectionné·es par l’équipe.</p>
+          <p>Toi, en attendant : va chasser des pop-ups gratuits autour de toi.</p>
           <Link className="shop-btn" href="/">Retour aux événements du mois</Link>
-          <p className="shop-note">Démo : l’accès se lit sur le pseudo enregistré sur cet appareil (Mon compte).</p>
         </section>
       </main>
     </div>
