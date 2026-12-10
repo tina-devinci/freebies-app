@@ -224,9 +224,9 @@ export function FreebiesLanding() {
 
         <section className="how-section" id="comment" aria-label="Comment ça marche">
           <div className="how-grid">
-            <article><h3>01 Tu repères</h3></article>
-            <article><h3>02 Tu détaches ton ticket</h3></article>
-            <article><h3>03 Tu y vas</h3></article>
+            <article><span className="how-num">01</span><h3>Tu repères</h3></article>
+            <article><span className="how-num">02</span><h3>Tu détaches ton ticket</h3></article>
+            <article><span className="how-num">03</span><h3>Tu y vas</h3></article>
           </div>
         </section>
 
