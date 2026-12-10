@@ -9,6 +9,10 @@ import type { ShopProduct } from "@/data/shop";
 export function ShopProductPage({ product }: { product: ShopProduct }) {
   const [shot, setShot] = useState(0);
   const colorLinkedToShots = product.images.length === product.colors.length && product.images.length > 1;
+  const sheet = product.sheet;
+  // une seule image = une planche grille : chaque coloris est découpé dans sa case
+  const cellMode = Boolean(sheet) && product.images.length === 1;
+  const linked = colorLinkedToShots || cellMode;
 
   return (
     <div className="theme-home">
@@ -19,10 +23,35 @@ export function ShopProductPage({ product }: { product: ShopProduct }) {
 
         <section className="shop-product" aria-labelledby="shop-product-title">
           <div>
-            <div className="shop-gallery-main">
-              <Image src={product.images[shot]} alt={`${product.name} — vue ${shot + 1}`} fill sizes="(max-width: 850px) 100vw, 55vw" quality={90} />
+            <div
+              className="shop-gallery-main"
+              style={cellMode && sheet ? { aspectRatio: `${sheet.cols} / ${sheet.rows}` } : undefined}
+              role="img"
+              aria-label={cellMode ? `${product.name} — coloris ${product.colors[shot].name}` : undefined}
+            >
+              {cellMode && sheet ? (
+                <span className="shop-sheet-crop" aria-hidden="true">
+                  <Image
+                    src={product.images[0]}
+                    alt=""
+                    width={1536}
+                    height={1024}
+                    sizes="(max-width: 850px) 100vw, 55vw"
+                    quality={90}
+                    style={{
+                      position: "absolute",
+                      width: `${sheet.cols * 100}%`,
+                      height: `${sheet.rows * 100}%`,
+                      left: `${-(shot % sheet.cols) * 100}%`,
+                      top: `${-Math.floor(shot / sheet.cols) * 100}%`,
+                    }}
+                  />
+                </span>
+              ) : (
+                <Image src={product.images[shot]} alt={`${product.name} — vue ${shot + 1}`} fill sizes="(max-width: 850px) 100vw, 55vw" quality={90} />
+              )}
             </div>
-            {product.images.length > 1 && (
+            {!cellMode && product.images.length > 1 && (
               <div className="shop-thumbs" role="group" aria-label="Choisir une vue du produit">
                 {product.images.map((src, index) => (
                   <button
@@ -53,15 +82,15 @@ export function ShopProductPage({ product }: { product: ShopProduct }) {
                   <button
                     key={color.name}
                     type="button"
-                    className={`shop-color-dot${index === shot && colorLinkedToShots ? " is-active" : ""}`}
+                    className={`shop-color-dot${index === shot && linked ? " is-active" : ""}`}
                     style={{ backgroundColor: color.hex }}
                     title={color.name}
                     aria-label={`Coloris ${color.name}`}
-                    onClick={() => { if (colorLinkedToShots) setShot(index); }}
+                    onClick={() => { if (linked) setShot(index); }}
                   />
                 ))}
               </div>
-              <p className="shop-note">{colorLinkedToShots ? "Clique un coloris pour voir la pièce correspondante." : `${product.colors.length} coloris déclenchés sur le visuel.`}</p>
+              <p className="shop-note">{linked ? "Clique un coloris pour voir la pièce correspondante." : `${product.colors.length} coloris déclenchés sur le visuel.`}</p>
             </div>
 
             <ul className="shop-details">
