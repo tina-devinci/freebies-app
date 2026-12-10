@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
   CATEGORY_COLORS,
@@ -98,7 +98,21 @@ export function FreebiesLanding() {
   const [activeFilter, setActiveFilter] = useState<EventFilter>("Tout");
   const [activeSlide, setActiveSlide] = useState(0);
   const [showAllEvents, setShowAllEvents] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [videoPaused, setVideoPaused] = useState(false);
   const store = useFreebiesStore();
+
+  const toggleVideo = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      void video.play();
+      setVideoPaused(false);
+    } else {
+      video.pause();
+      setVideoPaused(true);
+    }
+  };
   const reservedIds = useMemo(() => new Set(store.tickets.map((ticket) => ticket.id)), [store.tickets]);
 
   // Single integration point for reservations: localStorage keeps landing and Mon compte in sync.
@@ -143,7 +157,19 @@ export function FreebiesLanding() {
           <section className="appli-section" id="appli" aria-labelledby="appli-heading">
           <span className="section-index appli-index">01 / L’APPLI</span>
           <div className="appli-band">
-            <video className="appli-video" src="/videos/freebies-app-motion.mp4" autoPlay muted loop playsInline controls />
+            <div className="appli-video-wrap">
+              <video ref={videoRef} className="appli-video" src="/videos/freebies-app-motion.mp4" autoPlay muted loop playsInline />
+              <button
+                type="button"
+                className="appli-video-toggle"
+                aria-label={videoPaused ? "Reprendre la vidéo" : "Mettre la vidéo en pause"}
+                onClick={toggleVideo}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  {videoPaused ? <path d="M8 5v14l11-7z" /> : <path d="M7 5h4v14H7zM13 5h4v14h-4z" />}
+                </svg>
+              </button>
+            </div>
             <div className="appli-copy">
               <span className="appli-kicker">L’appli Freebies</span>
               <h2 id="appli-heading">Le gratuit,<br />dans ta poche.</h2>

@@ -35,11 +35,11 @@ export function JoinEventForm() {
       <p className="form-intro">Présente-nous ton événement pour le faire apparaître dans le calendrier Freebies.</p>
       <div className="join-form-grid">
         <label>
-          Nom de l’entreprise <span>*</span>
+          <span className="join-label">Nom de l’entreprise <b className="req-star">*</b></span>
           <input name="company" autoComplete="organization" required />
         </label>
         <label>
-          Cadeau offert (gift) <span>*</span>
+          <span className="join-label">Cadeau offert (gift) <b className="req-star">*</b></span>
           <input name="gift" placeholder="Ex. tote bag, échantillon…" required />
         </label>
         <div className="join-form-field">
@@ -54,7 +54,7 @@ export function JoinEventForm() {
           </div>
         </div>
         <label>
-          Catégorie <span>*</span>
+          <span className="join-label">Catégorie <b className="req-star">*</b></span>
           <select name="category" value={category} onChange={(event) => setCategory(event.target.value)} required>
             <option value="" disabled>Choisir une catégorie</option>
             {CATEGORIES.map((c) => <option value={c} key={c}>{c}</option>)}
@@ -86,20 +86,20 @@ export function JoinEventForm() {
           </div>
         </div>
         <label>
-          Adresse <span>*</span>
+          <span className="join-label">Adresse <b className="req-star">*</b></span>
           <input name="address" autoComplete="street-address" placeholder="Numéro et rue, puis ville" required />
         </label>
         <label>
-          Adresse e-mail <span>*</span>
+          <span className="join-label">Adresse e-mail <b className="req-star">*</b></span>
           <input name="email" type="email" autoComplete="email" required />
         </label>
-        <label>
-          Numéro de téléphone <span>*</span>
+        <div className="join-form-field">
+          <p className="join-field-label">Numéro de téléphone <b className="req-star">*</b></p>
           <span className="join-phone">
             <span aria-hidden="true">+33</span>
             <input name="phone" type="tel" autoComplete="tel-national" placeholder="6 12 34 56 78" required />
           </span>
-        </label>
+        </div>
         <label className="join-form-wide">
           Description du projet / concept <span>*</span>
           <textarea name="description" rows={5} placeholder="Raconte-nous le concept, le déroulé et ce que les visiteurs pourront découvrir…" required />
@@ -107,7 +107,7 @@ export function JoinEventForm() {
       </div>
       <div className="join-form-actions">
         <span><b className="req-star">*</b> Champs obligatoires</span>
-        <button type="submit">Proposer mon événement <span aria-hidden="true">→</span></button>
+        <button type="submit">Proposer mon événement</button>
       </div>
     </form>
   );
