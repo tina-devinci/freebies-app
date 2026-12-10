@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { SiteHeader } from "./SiteHeader";
 
 export function ShopLocked() {
@@ -15,6 +16,7 @@ export function ShopLocked() {
             <p>Le merch Freebies se révèle seulement aux comptes sélectionné·es par l’équipe.</p>
             <p>Toi, en attendant : va chasser des pop-ups gratuits autour de toi.</p>
           </div>
+          <Link className="shop-btn" href="/">Retour aux événements du mois</Link>
         </section>
       </main>
     </div>
