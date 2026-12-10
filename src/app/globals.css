@@ -641,11 +641,11 @@ a { color: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
-.shop-locked { position: relative; isolation: isolate; min-height: 72vh; display: grid; place-content: center; justify-items: center; gap: 20px; padding-block: 96px; text-align: center; }
-.shop-locked::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("/images/girl.jpg") center / auto 88% no-repeat; opacity: .16; mix-blend-mode: multiply; pointer-events: none; }
+.shop-locked { position: relative; min-height: 72vh; display: grid; place-content: center; justify-items: center; gap: 20px; padding-block: 96px; text-align: center; }
 .shop-locked h2 { margin: 0; font-family: var(--font-archivo), Impact, sans-serif; font-size: clamp(34px, 5vw, 58px); line-height: 1; text-transform: uppercase; letter-spacing: -.02em; }
 .shop-locked p { max-width: 460px; margin: 0; font-size: 13px; line-height: 1.7; }
 .shop-locked .shop-btn { justify-self: center; }
 .shop-locked .shop-note { font-size: 10px; }
+.shop-locked-mascot { position: absolute; right: 16px; bottom: 16px; z-index: -1; width: clamp(110px, 14vw, 170px); height: auto; pointer-events: none; }
 .shop-sheet-crop { position: absolute; inset: 0; overflow: hidden; background: #fff; }
 .shop-sheet-crop img { max-width: none; }
