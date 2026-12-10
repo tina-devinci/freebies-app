@@ -243,7 +243,7 @@ a { color: inherit; }
 .join-page > a + a { padding: 8px 0; background: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
 .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
-.how-grid article { min-height: 120px; display: flex; align-items: center; justify-content: flex-start; gap: 16px; padding: 26px 18px; text-align: left; }
+.how-grid article { min-height: 120px; display: flex; align-items: center; justify-content: flex-start; gap: clamp(24px, 3.4vw, 44px); padding: 26px 18px; text-align: left; }
 .how-grid article + article { border-left: 1px solid var(--line); }
 .how-num { font-family: var(--font-archivo), Impact, sans-serif; font-size: clamp(36px, 4.5vw, 56px); line-height: 1; letter-spacing: -.03em; }
 .how-grid h3 { margin: 0; flex: 0 1 auto; font: 24px/1.25 var(--font-archivo), Impact, sans-serif; text-transform: uppercase; text-wrap: balance; }
