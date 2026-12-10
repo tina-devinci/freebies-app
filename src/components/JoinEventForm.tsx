@@ -91,7 +91,7 @@ export function JoinEventForm() {
         </label>
         <label>
           <span className="join-label">Adresse e-mail <b className="req-star">*</b></span>
-          <input name="email" type="email" autoComplete="email" required />
+          <input name="email" type="email" autoComplete="email" placeholder="ex. rishan.surendra@freebies.fr" required />
         </label>
         <div className="join-form-field">
           <p className="join-field-label">Numéro de téléphone <b className="req-star">*</b></p>
@@ -101,7 +101,7 @@ export function JoinEventForm() {
           </span>
         </div>
         <label className="join-form-wide">
-          Description du projet / concept <span>*</span>
+          <span className="join-label">Description du projet / concept <b className="req-star">*</b></span>
           <textarea name="description" rows={5} placeholder="Raconte-nous le concept, le déroulé et ce que les visiteurs pourront découvrir…" required />
         </label>
       </div>
