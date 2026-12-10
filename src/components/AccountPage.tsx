@@ -10,27 +10,54 @@ import { removeTicket, savePseudo, useFreebiesStore, type TicketSnapshot } from 
 
 const DISPLAY_COUNT = 2;
 
-const DOW_SHORT: Record<string, string> = {
-  lundi: "Lun", mardi: "Mar", mercredi: "Mer", jeudi: "Jeu", vendredi: "Ven", samedi: "Sam", dimanche: "Dim",
+const DOW_INDEX: Record<string, number> = {
+  lundi: 1, mardi: 2, mercredi: 3, jeudi: 4, vendredi: 5, samedi: 6, dimanche: 0,
 };
+const DOW_SHORT = ["Dim", "Lun", "Mar", "Mer", "Jeu", "Ven", "Sam"];
+const DOW_LONG = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+const MONTH_LABELS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 const MONTH_PREFIXES: Array<[string, number]> = [
   ["janv", 0], ["févr", 1], ["mars", 2], ["avr", 3], ["mai", 4], ["juin", 5],
   ["juil", 6], ["août", 7], ["sept", 8], ["oct", 9], ["nov", 10], ["déc", 11],
 ];
 
+// Some events only carry a weekday in `when` ("Mercredi · 10h-19h"): rebuild a
+// concrete date from the next occurrence of that weekday so every ticket row
+// gets a date chip, a countdown and a stable sort order.
 function parseWhen(when: string) {
-  const [datePart] = when.split("·");
-  const match = datePart?.trim().match(/^([A-Za-zéû]+)\s+(\d{1,2})(?:er)?\s*\.?\s*([A-Za-zéû]+)\.?/i);
-  if (!match) return { date: null, dow: "", day: "", month: "" };
-  const [, dowWord, dayStr, monthWordRaw] = match;
-  const monthIndex = MONTH_PREFIXES.find(([prefix]) => monthWordRaw.toLowerCase().startsWith(prefix))?.[1];
-  // Dataset era: October–December belong to 2026, the following months to 2027.
-  const year = monthIndex !== undefined && monthIndex >= 9 ? 2026 : 2027;
+  const [datePartRaw, timePartRaw] = when.split("·");
+  const datePart = datePartRaw?.trim() ?? "";
+  const hours = timePartRaw?.trim() ?? "";
+  let date: Date | null = null;
+
+  const full = datePart.match(/^([A-Za-zéû]+)\s+(\d{1,2})(?:er)?\s*\.?\s*([A-Za-zéû]+)\.?/i);
+  if (full) {
+    const monthIndex = MONTH_PREFIXES.find(([prefix]) => full[3].toLowerCase().startsWith(prefix))?.[1];
+    if (monthIndex !== undefined) {
+      // Dataset era: October–December belong to 2026, the following months to 2027.
+      const year = monthIndex >= 9 ? 2026 : 2027;
+      date = new Date(year, monthIndex, Number(full[2]));
+    }
+  } else {
+    const dowIndex = DOW_INDEX[datePart.match(/^([A-Za-zéû]+)/)?.[1]?.toLowerCase() ?? ""];
+    if (dowIndex !== undefined) {
+      const base = new Date();
+      base.setHours(0, 0, 0, 0);
+      date = new Date(base);
+      date.setDate(base.getDate() + ((dowIndex - base.getDay() + 7) % 7));
+    }
+  }
+
+  const shown = date ?? new Date();
+  const day = shown.getDate();
+  const month = MONTH_LABELS[shown.getMonth()];
   return {
-    date: monthIndex === undefined ? null : new Date(year, monthIndex, Number(dayStr)),
-    dow: DOW_SHORT[dowWord.toLowerCase()] ?? dowWord,
-    day: dayStr,
-    month: monthWordRaw.charAt(0).toUpperCase() + monthWordRaw.slice(1),
+    date,
+    dow: DOW_SHORT[shown.getDay()],
+    day: String(day),
+    month: month.charAt(0).toUpperCase() + month.slice(1),
+    hours,
+    quand: `${DOW_LONG[shown.getDay()]} ${day} ${month} · ${hours}`,
   };
 }
 
@@ -86,7 +113,7 @@ export function AccountPage() {
     () => tickets
       .map((ticket) => {
         const parts = parseWhen(ticket.when);
-        return { ...ticket, parts, countdown: countdownLabel(parts.date), hours: ticket.when.split("·")[1]?.trim() ?? "" };
+        return { ...ticket, parts, countdown: countdownLabel(parts.date) };
       })
       .sort((first, second) => (first.parts.date?.getTime() ?? first.savedAt) - (second.parts.date?.getTime() ?? second.savedAt)),
     [tickets],
@@ -159,7 +186,7 @@ export function AccountPage() {
                     <span className="account-countdown">{ticket.countdown}</span>
                     <h3>{ticket.title}</h3>
                     <p className="account-offer">{ticket.what}</p>
-                    <p className="account-event-details"><span>Quand : {ticket.when.split("·")[0].trim()}</span><span>Où : {ticket.where}</span><span>Attente : ~{ticket.wait} min</span></p>
+                    <p className="account-event-details"><span>Quand : {ticket.parts.quand}</span><span>Où : {ticket.where}</span><span>Attente : ~{ticket.wait} min</span></p>
                   </div>
                   <div className="account-stub" style={{ "--ticket-color": CATEGORY_COLORS[ticket.cat], "--stub-angle": `${(index % 4) * 3 - 5}deg` } as CSSProperties} aria-label={`Ticket ${ticket.code}, gardé`}>
                     <span>ADMIT ONE</span><strong>{ticket.code}</strong><b>Gardé ✓</b>
