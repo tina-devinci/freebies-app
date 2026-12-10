@@ -26,7 +26,7 @@ export function PseudoForm({ initial = "", submitLabel = "C'est parti", onSubmit
         onSubmit(pseudo);
       }}
     >
-      <label htmlFor="pseudo-input">Ton nom ou pseudo</label>
+      <label htmlFor="pseudo-input">Ton nom</label>
       <div className="pseudo-form-row">
         <input
           id="pseudo-input"

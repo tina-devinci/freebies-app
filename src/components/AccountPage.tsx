@@ -144,11 +144,11 @@ export function AccountPage() {
             </div>
             <p className="account-preference">
               Ta catégorie préférée : <strong>{topCategory ?? "—"}</strong>
-              {!pseudo && <><span>·</span> Mode visiteur : entre ton pseudo pour rattacher tes tickets</>}
+              {!pseudo && <><span>·</span> Mode visiteur : entre ton nom pour rattacher tes tickets</>}
             </p>
             {(pseudo || editingPseudo) && (
               <button type="button" className="account-pseudo-toggle" onClick={() => setEditingPseudo((value) => !value)}>
-                {editingPseudo ? "Fermer" : pseudo ? "Changer de pseudo" : "Choisir un pseudo"}
+                {editingPseudo ? "Fermer" : pseudo ? "Changer de nom" : "Choisir un nom"}
               </button>
             )}
             {(!pseudo || editingPseudo) && (
