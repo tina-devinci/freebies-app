@@ -127,19 +127,22 @@ export function ShopPage() {
           )}
         </section>
 
-        <section className="shop-banner" aria-labelledby="shop-banner-title">
+        <section aria-labelledby="shop-banner-title">
+          <div className="section-heading shop-heading shop-ambassador-heading">
+            <div><span className="section-index">{AMBASSADOR_BANNER.kicker}</span><h2 id="shop-banner-title">{AMBASSADOR_BANNER.title}</h2></div>
+          </div>
+          <div className="shop-banner">
           <div className="shop-banner-media">
             <Image src={AMBASSADOR_BANNER.image} alt="Créatrice portant le kit Freebies" fill sizes="(max-width: 900px) 100vw, 26vw" quality={90} />
           </div>
           <div className="shop-banner-copy">
-            <span className="section-index">{AMBASSADOR_BANNER.kicker}</span>
-            <h2 id="shop-banner-title">{AMBASSADOR_BANNER.title}</h2>
             <p>{AMBASSADOR_BANNER.text}</p>
             <div className="shop-cta-row">
               <a className="shop-btn" href={AMBASSADOR_BANNER.ctaHref} target="_blank" rel="noreferrer">
                 {AMBASSADOR_BANNER.ctaLabel} <span aria-hidden="true">↗</span>
               </a>
             </div>
+          </div>
           </div>
         </section>
 
