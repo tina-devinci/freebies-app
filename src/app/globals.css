@@ -646,6 +646,8 @@ a { color: inherit; }
 .shop-locked p { max-width: 460px; margin: 0; font-size: 13px; line-height: 1.7; }
 .shop-locked .shop-btn { justify-self: center; }
 .shop-locked .shop-note { font-size: 10px; }
-.shop-locked-mascot { position: absolute; right: 16px; bottom: 16px; z-index: -1; width: clamp(110px, 14vw, 170px); height: auto; pointer-events: none; }
+/* la mascotte reprend sa place d’origine : grande figure centrée derrière le message,
+   mais avec le détourage transparent (fini les mélanges CSS qui cassaient le rendu) */
+.shop-locked-mascot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: min(88%, 620px); width: auto; opacity: .16; pointer-events: none; z-index: -1; }
 .shop-sheet-crop { position: absolute; inset: 0; overflow: hidden; background: #fff; }
 .shop-sheet-crop img { max-width: none; }
