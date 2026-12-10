@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { Menu, UserRound, X } from "lucide-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
+import { merchAccess } from "@/data/shop";
+import { useFreebiesStore } from "@/lib/store";
 
 export type ActiveNavPage = "home" | "upcoming" | "join" | "shop" | "account";
 
@@ -21,6 +23,11 @@ const NAV_ITEMS: { label: string; href: string; id: ActiveNavPage }[] = [
 
 export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { pseudo } = useFreebiesStore();
+  const navItems = [
+    ...NAV_ITEMS.filter((item) => item.id !== "shop" || merchAccess(pseudo)),
+    ...(active === "account" ? [{ label: "Mon compte", href: "/mon-compte", id: "account" as const }] : []),
+  ];
 
   return (
     <>
@@ -70,8 +77,9 @@ export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeade
         id="main-navigation"
         className={`main-nav${active === "account" ? " main-nav--account" : ""}${menuOpen ? " is-open" : ""}`}
         aria-label="Navigation principale"
+        style={{ "--nav-count": navItems.length } as CSSProperties}
       >
-        {[...NAV_ITEMS, ...(active === "account" ? [{ label: "Mon compte", href: "/mon-compte", id: "account" as const }] : [])].map((item) => (
+        {navItems.map((item) => (
           <Link
             key={item.id}
             href={item.href}
