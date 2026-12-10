@@ -612,5 +612,5 @@ a { color: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
-.shop-sheet-crop { position: absolute; inset: 0; overflow: hidden; }
+.shop-sheet-crop { position: absolute; inset: 0; overflow: hidden; background: #fff; }
 .shop-sheet-crop img { max-width: none; }

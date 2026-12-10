@@ -25,7 +25,6 @@ export function ShopProductPage({ product }: { product: ShopProduct }) {
           <div>
             <div
               className="shop-gallery-main"
-              style={cellMode && sheet ? { aspectRatio: `${sheet.cols} / ${sheet.rows}` } : undefined}
               role="img"
               aria-label={cellMode ? `${product.name} — coloris ${product.colors[shot].name}` : undefined}
             >
