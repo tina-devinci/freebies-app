@@ -454,14 +454,15 @@ a { color: inherit; }
   .main-nav a { min-height: 48px; justify-content: center; padding-inline: 4px; font-size: 16px; }
   .main-nav a + a { border-left: 0; border-top: 1px solid var(--line); }
   .featured-section { padding-block: 14px 0; }
-  .home-counts { margin-top: 24px; }
+  .home-counts { margin-top: 24px; justify-content: center; text-align: center; }
   .popups-section { margin-top: 48px; }
   .appli-section { margin-top: 28px; }
   .social-section { margin-top: 56px; }
   .how-section { margin-top: 40px; }
-  .appli-band { flex-direction: column; gap: 32px; padding: 30px 20px; border-radius: 22px; }
-  .appli-video { height: 400px; box-shadow: 7px 7px 0 var(--ink); }
-  .appli-copy { gap: 20px; }
+  .appli-band { flex-direction: column; gap: 22px; padding: 24px 16px; border-radius: 22px; }
+  .appli-video { height: 320px; box-shadow: 6px 6px 0 var(--ink); }
+  .appli-copy { gap: 14px; }
+  .appli-stores a { padding: 12px 20px; font-size: 15px; }
   .appli-copy h2 { font-size: clamp(34px, 9.5vw, 52px); }
   .featured-grid { gap: 0; }
   .featured-image, .featured-image.photo-placeholder { height: clamp(240px, 64vw, 320px); min-height: 240px; max-height: 320px; }
@@ -475,7 +476,12 @@ a { color: inherit; }
   .featured-image, .featured-image.photo-placeholder { height: clamp(240px, 64vw, 320px); min-height: 240px; max-height: 320px; }
   .featured-copy { padding-top: 0; }
   .featured-copy h3 { margin: 0; font-size: clamp(32px, 10vw, 42px); }
-  .event-grid { grid-template-columns: 1fr; }
+  .event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 16px; }
+  .card-image, .card-image.photo-placeholder { height: 190px; min-height: 190px; border-radius: 12px; }
+  .event-card h3 { font-size: 17px; }
+  .card-what { font-size: 12px; }
+  .card-line { font-size: 11px; }
+  .event-card .ticket-action { font-size: 13px; }
   .event-card .ticket-main { padding-inline: 12px; }
   .event-card .ticket-event-name { font-size: 9px; }
   .social-heading > p { white-space: normal; }
@@ -508,28 +514,32 @@ a { color: inherit; }
   .month-heading { align-items: flex-start; flex-direction: column; gap: 6px; margin-top: 21px; }
   .month-heading h2 { font-size: clamp(46px, 14vw, 70px); }
   .month-heading p { margin: 0 0 2px; }
-  .upcoming-event-row { grid-template-columns: minmax(0, 1fr); gap: 15px; padding: 19px 0; }
-  .upcoming-date { width: 150px; height: 130px; }
-  .upcoming-alert { grid-column: auto; }
-  .upcoming-event-info h3 { font-size: 25px; }
+  .upcoming-event-row { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 16px 0; align-items: start; }
+  .upcoming-date { width: 92px; height: 96px; }
+  .upcoming-date strong { font-size: 40px; }
+  .upcoming-alert { grid-column: 1 / -1; }
+  .upcoming-alert .ticket-main, .upcoming-alert .ticket-stub { height: 62px; }
+  .upcoming-alert .ticket-action { font-size: 14px; }
+  .upcoming-event-info h3 { font-size: 21px; }
   .organizer-callout { align-items: flex-start; flex-direction: column; gap: 18px; margin-top: 24px; padding: 22px 18px; }
   .join-form { margin-top: 23px; padding: 17px 13px; }
   .join-form-grid { grid-template-columns: 1fr; gap: 14px; }
   .join-form-wide { grid-column: auto; }
-  .join-form-actions { align-items: flex-start; flex-direction: column; }
+  .join-form-actions { align-items: center; flex-direction: column; }
+  .join-form-actions > span { text-align: center; }
   .account-overview { grid-template-columns: 1fr; gap: 27px; padding-block: 28px; }
   .gum-machine { transform: scale(.9); transform-origin: top center; margin-bottom: -18px; }
   .account-overview-copy h1 { font-size: clamp(38px, 12vw, 59px); }
   .account-section { padding-block: 25px 30px; }
   .account-section-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
-  .account-ticket-row { grid-template-columns: 78px minmax(0, 1fr); gap: 10px 13px; padding-block: 16px; }
-  .account-date { grid-column: 1; grid-row: 1; width: 78px; height: 86px; }
-  .account-event-photo { width: 100%; height: 150px; grid-column: 2; grid-row: 1; }
-  .account-event-info { grid-column: 1 / -1; grid-row: 2; }
+  .account-ticket-row { grid-template-columns: 86px minmax(0, 1fr); gap: 10px 14px; padding-block: 16px; }
+  .account-date { grid-column: 1; grid-row: 1; width: 86px; height: 92px; }
+  .account-stub { min-height: 64px; grid-column: 1; grid-row: 2; }
+  .account-event-photo { width: 100%; height: 100%; min-height: 168px; grid-column: 2; grid-row: 1 / span 2; }
+  .account-event-info { grid-column: 1 / -1; grid-row: 3; }
   .account-event-info h3 { font-size: 20px; }
   .account-event-details { font-size: 9px; }
-  .account-stub { min-height: 72px; grid-column: 1; grid-row: 3; }
-  .account-row-actions { grid-column: 2; grid-row: 3; flex-direction: row; }
+  .account-row-actions { grid-column: 1 / -1; grid-row: 4; flex-direction: row; }
   .account-row-actions > a, .account-row-actions > button { flex: 1; }
   .account-alert-grid { grid-template-columns: 1fr; }
   .recovered-grid { grid-template-columns: 1fr; }
