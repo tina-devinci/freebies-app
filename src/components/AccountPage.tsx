@@ -7,6 +7,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { PseudoForm } from "@/components/PseudoForm";
 import { CATEGORY_COLORS } from "@/data/events";
 import { removeTicket, savePseudo, useFreebiesStore, type TicketSnapshot } from "@/lib/store";
+import { partsFromISO } from "@/lib/dates";
 
 const DISPLAY_COUNT = 2;
 
@@ -29,6 +30,13 @@ function parseWhen(when: string) {
   const datePart = datePartRaw?.trim() ?? "";
   const hours = timePartRaw?.trim() ?? "";
   let date: Date | null = null;
+
+  const headWord = datePart.toLowerCase();
+  if (headWord.startsWith("aujourd") || headWord.startsWith("demain")) {
+    date = new Date();
+    date.setHours(0, 0, 0, 0);
+    if (headWord.startsWith("demain")) date.setDate(date.getDate() + 1);
+  }
 
   const full = datePart.match(/^([A-Za-zéû]+)\s+(\d{1,2})(?:er)?\s*\.?\s*([A-Za-zéû]+)\.?/i);
   if (full) {
@@ -112,7 +120,7 @@ export function AccountPage() {
   const rows = useMemo(
     () => tickets
       .map((ticket) => {
-        const parts = parseWhen(ticket.when);
+        const parts = ticket.dateISO ? partsFromISO(ticket.dateISO, ticket.when) : parseWhen(ticket.when);
         return { ...ticket, parts, countdown: countdownLabel(parts.date) };
       })
       .sort((first, second) => (first.parts.date?.getTime() ?? first.savedAt) - (second.parts.date?.getTime() ?? second.savedAt)),

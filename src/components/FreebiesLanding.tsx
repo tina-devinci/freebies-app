@@ -13,6 +13,7 @@ import {
 import { Ticket } from "./Ticket";
 import { SiteHeader } from "./SiteHeader";
 import { toggleTicket, useFreebiesStore } from "@/lib/store";
+import { resolveWhen } from "@/lib/dates";
 
 const FEATURED_IDS = ["org1", "nin1", "audi1", "tei1", "race1", "rhode1", "vin1", "skin2", "pur1"];
 const FEATURED_EVENTS = FEATURED_IDS
@@ -20,11 +21,49 @@ const FEATURED_EVENTS = FEATURED_IDS
   .filter((event): event is PopUpEvent => event !== undefined);
 const FILTERS: EventFilter[] = ["Tout", ...CATEGORIES];
 const SOCIAL_VIDEOS = [
-  { title: "Rhode · café pop-up", img: "/images/rhode.jpg" },
-  { title: "Gisou · honey bar", img: "/images/gisou.jpg" },
-  { title: "Bakery pop-up", img: "/images/bakery.jpg" },
-  { title: "Prada · photobooth parfum", img: "/images/prada.jpg" },
+  { title: "Rhode · café pop-up", img: "/images/rhode.jpg", video: "/videos/hot-rhode.mp4" },
+  { title: "Gisou · honey bar", img: "/images/gisou.jpg", video: "/videos/hot-gisou.mp4" },
+  { title: "Teisseire · bar à sirops", img: "/images/teisseire.jpg", video: "/videos/hot-teisseire.mp4" },
+  { title: "Prada · photobooth parfum", img: "/images/prada.jpg", video: "/videos/hot-prada.mp4" },
 ] as const;
+
+function SocialCard({ video }: { video: { title: string; img: string; video: string } }) {
+  const ref = useRef<HTMLVideoElement | null>(null);
+  const [playing, setPlaying] = useState(false);
+
+  const start = () => {
+    const element = ref.current;
+    if (!element) return;
+    void element.play();
+    setPlaying(true);
+  };
+  const stop = () => {
+    const element = ref.current;
+    if (!element) return;
+    element.pause();
+    setPlaying(false);
+  };
+
+  return (
+    <article className="social-card" onMouseEnter={start} onMouseLeave={stop}>
+      <div className="social-frame">
+        <video
+          ref={ref}
+          className="social-card-media"
+          src={video.video}
+          poster={video.img}
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={`Extrait vidéo : ${video.title}`}
+        />
+        {!playing && <span className="social-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>}
+      </div>
+      <h3 className="social-title">{video.title}</h3>
+    </article>
+  );
+}
 
 function formatCount(value: number) {
   return new Intl.NumberFormat("fr-FR").format(value);
@@ -126,6 +165,7 @@ export function FreebiesLanding() {
       alt: event.alt,
       what: event.what,
       when: event.when,
+      dateISO: event.dateISO,
       where: event.where,
       wait: event.wait,
     });
@@ -205,7 +245,7 @@ export function FreebiesLanding() {
                 <h3>{featured.title}</h3>
                 <div className="featured-offer">
                   <p className="featured-what">{featured.what}</p>
-                  <p className="featured-when">{featured.when} · ~{featured.wait} min d’attente</p>
+                  <p className="featured-when">{resolveWhen(featured.when, featured.dateISO)} · ~{featured.wait} min d’attente</p>
                 </div>
                 <EventTicket event={featured} reservedIds={reservedIds} reserve={reserve} />
               </article>
@@ -244,7 +284,7 @@ export function FreebiesLanding() {
                     <div className="card-meta"><span className="category-badge" style={{ backgroundColor: CATEGORY_COLORS[event.cat] }}>{event.cat}</span></div>
                     <h3>{event.title}</h3>
                     <p className="card-what">{event.what}</p>
-                    <p className="card-line">{event.when} · ~{event.wait} min · {left} restants</p>
+                    <p className="card-line">{resolveWhen(event.when, event.dateISO)} · ~{event.wait} min · {left} restants</p>
                     <div className="card-ticket">
                       <EventTicket event={event} reservedIds={reservedIds} reserve={reserve} compact />
                     </div>
@@ -266,15 +306,7 @@ export function FreebiesLanding() {
             <p>Les meilleurs moments des pop-ups passés, en vidéo</p>
           </div>
           <div className="social-grid">
-            {SOCIAL_VIDEOS.map((video) => (
-              <article className="social-card" key={video.title}>
-                <div className="social-frame">
-                  <Image className="social-card-media" src={video.img} alt={`Souvenir du pop-up ${video.title}`} fill sizes="(max-width: 850px) 44vw, 22vw" />
-                  <span className="social-play-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg></span>
-                </div>
-                <h3 className="social-title">{video.title}</h3>
-              </article>
-            ))}
+            {SOCIAL_VIDEOS.map((video) => <SocialCard key={video.title} video={video} />)}
           </div>
         </section>
 

@@ -10,6 +10,7 @@ export interface TicketSnapshot {
   alt: string;
   what: string;
   when: string;
+  dateISO?: string;
   where: string;
   wait: number;
   savedAt: number;

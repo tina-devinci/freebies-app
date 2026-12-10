@@ -158,12 +158,6 @@ a { color: inherit; }
 .social-play-icon { position: absolute; z-index: 2; top: 50%; left: 50%; width: 56px; height: 56px; display: grid; place-items: center; transform: translate(-50%, -50%); border-radius: 50%; background: white; color: var(--ink); }
 .social-play-icon svg { width: 22px; height: 22px; fill: currentColor; }
 .social-title { margin: 12px 0 0; font: 15px/1.25 var(--font-archivo), Impact, sans-serif; text-transform: uppercase; }
-@keyframes social-hover-loop {
-  0% { transform: scale(1) translate(0, 0); }
-  50% { transform: scale(1.12) translate(-2%, 2%); }
-  100% { transform: scale(1) translate(0, 0); }
-}
-.social-card:hover .social-card-media, .social-card:focus-within .social-card-media { animation: social-hover-loop 7s ease-in-out infinite; }
 .show-more-events { display: block; margin: 48px auto 0; padding: 12px 18px; border: 1px solid var(--ink); background: transparent; color: var(--ink); font: 11px var(--font-space-mono), monospace; cursor: pointer; }
 .show-more-events:hover { background: var(--ink); color: var(--paper); }
 
@@ -190,7 +184,6 @@ a { color: inherit; }
 .event-ticket.is-reserved .ticket-main {
   flex: 0 0 calc(70% - 10px);
   border-right: 2px dashed var(--accent);
-  border-top-right-radius: 12px; border-bottom-right-radius: 12px;
 }
 .event-ticket.is-reserved .ticket-stub { margin-left: 10px; transform: rotate(8deg); z-index: 3; filter: drop-shadow(2px 3px 0 rgb(26 26 26 / 0.15)); }
 .event-ticket:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 14px; }
@@ -251,7 +244,7 @@ a { color: inherit; }
 .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
 .how-grid article { min-height: 120px; display: grid; place-items: center; padding: 26px 18px; text-align: center; }
 .how-grid article + article { border-left: 1px solid var(--line); }
-.how-grid h3 { margin: 0; font: 24px/1.25 var(--font-archivo), Impact, sans-serif; text-transform: uppercase; text-wrap: balance; }
+.how-grid h3 { margin: 0; min-height: 2.5em; display: flex; align-items: flex-start; justify-content: center; text-align: center; font: clamp(18px, 1.9vw, 22px)/1.25 var(--font-archivo), Impact, sans-serif; text-transform: uppercase; text-wrap: balance; }
 .page-footer { display: flex; justify-content: space-between; gap: 14px; padding: 18px 0 24px; font: 10px var(--font-space-mono), monospace; }
 .theme-home .page-footer { margin-top: 24px; padding-top: 0; }
 .footer-reserved { color: var(--accent); }

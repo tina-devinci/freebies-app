@@ -17,6 +17,7 @@ export interface PopUpEvent {
   about: string;
   what: string;
   when: string;
+  dateISO: string;
   where: string;
   dist: string;
   wait: number;
@@ -52,6 +53,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "AUD-06",
     img: "/images/audi.jpg",
     alt: "Pop-up store Audi Sport avec une voiture et des vêtements, tour Eiffel en fond",
+    dateISO: "2026-12-18",
   },
   {
     id: "race1",
@@ -68,6 +70,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "RAP-18",
     img: "/images/raceacrossparis.jpg",
     alt: "Arche de départ Race Across Paris avec un cycliste et la tour Eiffel",
+    dateISO: "2026-12-20",
   },
   {
     id: "vin1",
@@ -84,6 +87,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "VNL-33",
     img: "/images/vinyl.jpg",
     alt: "Pop-up vinyles et cassettes à Châtelet",
+    dateISO: "2026-12-12",
   },
   {
     id: "gta6",
@@ -100,6 +104,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "GTA-06",
     img: "/images/gta.jpg",
     alt: "Pop-up GTA VI avec néons violets et t-shirts",
+    dateISO: "2026-12-12",
   },
   {
     id: "hk1",
@@ -116,6 +121,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "HKT-01",
     img: "/images/hellokitty.jpg",
     alt: "Boulangerie éphémère rose Hello Kitty and Friends",
+    dateISO: "2026-12-16",
   },
   {
     id: "org1",
@@ -132,6 +138,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "ORG-19",
     img: "/images/organik.jpg",
     alt: "Foule devant la scène lumineuse de la soirée Organïk XXL",
+    dateISO: "2026-12-19",
   },
   {
     id: "adi1",
@@ -148,6 +155,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "ADI-07",
     img: "/images/adidas.jpg",
     alt: "Pop-up Adidas Originals en forme de boîte à chaussures géante",
+    dateISO: "2026-12-13",
   },
   {
     id: "war1",
@@ -164,6 +172,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "WAR-40",
     img: "/images/warhammer.jpg",
     alt: "Visuel Warhammer Survivors avec des guerriers",
+    dateISO: "2026-12-12",
   },
   {
     id: "nin1",
@@ -180,6 +189,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "NNO-91",
     img: "/images/ninho.jpg",
     alt: "Stand merch noir et blanc avec roue de la chance",
+    dateISO: "2026-12-11",
   },
   {
     id: "vr1",
@@ -196,6 +206,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "VRY-12",
     img: "/images/vanrysel.jpg",
     alt: "Pop-up vitré Van Rysel avec maillots et vélos",
+    dateISO: "2026-12-13",
   },
   {
     id: "tei1",
@@ -212,6 +223,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "TSR-17",
     img: "/images/teisseire.jpg",
     alt: "Stand Teisseire aux fruits rouges avec mini sirops",
+    dateISO: "2026-12-16",
   },
   {
     id: "pur1",
@@ -228,6 +240,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "PUR-05",
     img: "/images/purina.jpg",
     alt: "Pop-up store rouge Purina sur une place parisienne",
+    dateISO: "2026-12-12",
   },
   {
     id: "skin2",
@@ -244,6 +257,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "SKN-30",
     img: "/images/medicube.jpg",
     alt: "Pop-up rose Medicube installé dans un centre commercial",
+    dateISO: "2026-12-12",
   },
   {
     id: "prada1",
@@ -260,6 +274,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "PRD-08",
     img: "/images/prada.jpg",
     alt: "Pop-up parfum Prada devant une boutique parisienne",
+    dateISO: "2026-12-10",
   },
   {
     id: "rhode1",
@@ -276,6 +291,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "RHD-14",
     img: "/images/rhode.jpg",
     alt: "Café et pâtisserie servis sur le comptoir bleu Rhode",
+    dateISO: "2026-12-12",
   },
   {
     id: "gisou1",
@@ -292,6 +308,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "GSU-02",
     img: "/images/gisou.jpg",
     alt: "Décor floral et doré du honey bar Gisou",
+    dateISO: "2026-12-13",
   },
   {
     id: "food1",
@@ -308,6 +325,7 @@ export const EVENTS: PopUpEvent[] = [
     code: "FOD-03",
     img: "/images/bakery.jpg",
     alt: "Affiche illustrée d'un pop-up de boulangerie et de croissants",
+    dateISO: "2026-12-10",
   },
   {
     id: "merch1",
@@ -324,5 +342,6 @@ export const EVENTS: PopUpEvent[] = [
     code: "MRC-05",
     img: "/images/totebag-lancement.png",
     alt: "Quatre tote bags en coton Freebies imprimés du logo FREEBIES et de la mascotte tenant un ticket, en rose et en noir",
+    dateISO: "2026-12-10",
   },
 ];
