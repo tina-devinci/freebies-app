@@ -143,7 +143,7 @@ a { color: inherit; }
 .appli-copy { max-width: 640px; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
 .appli-kicker { font-size: 14px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
 .appli-copy h2 { margin: 0; font-family: var(--font-archivo), Impact, sans-serif; font-size: clamp(44px, 5vw, 78px); line-height: .95; letter-spacing: -.02em; text-transform: uppercase; }
-.appli-text { margin: 0; font-size: 16px; line-height: 1.6; }
+.appli-text { margin: 0; font-size: 15px; line-height: 1.6; }
 .appli-stores { display: flex; flex-wrap: wrap; gap: 14px; }
 .appli-stores a { display: inline-flex; align-items: center; padding: 14px 22px; border-radius: 999px; background: var(--ink); color: var(--paper); font-family: var(--font-archivo), Impact, sans-serif; font-size: 18px; text-transform: uppercase; text-decoration: none; transition: background .2s; }
 .appli-stores a:hover { background: var(--accent); }
@@ -460,8 +460,10 @@ a { color: inherit; }
   .social-section { margin-top: 56px; }
   .how-section { margin-top: 40px; }
   .appli-band { flex-direction: column; gap: 22px; padding: 24px 16px; border-radius: 22px; }
-  .appli-video { height: 320px; box-shadow: 6px 6px 0 var(--ink); }
-  .appli-copy { gap: 14px; }
+  .appli-video { height: 360px; box-shadow: 6px 6px 0 var(--ink); }
+  .appli-copy { gap: 14px; align-items: center; text-align: center; }
+  .appli-text { font-size: 14px; }
+  .appli-stores { justify-content: center; }
   .appli-stores a { padding: 12px 20px; font-size: 15px; }
   .appli-copy h2 { font-size: clamp(34px, 9.5vw, 52px); }
   .featured-grid { gap: 0; }
@@ -500,6 +502,7 @@ a { color: inherit; }
   .filter-list button:first-child { grid-column: 1 / -1; }
   .how-grid { grid-template-columns: 1fr; }
   .how-grid article { min-height: 92px; padding: 20px 14px; }
+  .how-grid h3 { flex: 1; text-align: center; }
   .how-grid article + article { border-top: 1px solid var(--line); border-left: 0; }
   .page-footer { flex-direction: column; gap: 7px; font-size: 9px; }
   .upcoming-intro { grid-template-columns: 1fr; }
@@ -514,19 +517,23 @@ a { color: inherit; }
   .month-heading { align-items: flex-start; flex-direction: column; gap: 6px; margin-top: 21px; }
   .month-heading h2 { font-size: clamp(46px, 14vw, 70px); }
   .month-heading p { margin: 0 0 2px; }
-  .upcoming-event-row { grid-template-columns: 92px minmax(0, 1fr); gap: 14px; padding: 16px 0; align-items: start; }
-  .upcoming-date { width: 92px; height: 96px; }
-  .upcoming-date strong { font-size: 40px; }
-  .upcoming-alert { grid-column: 1 / -1; }
+  .upcoming-event-row { grid-template-columns: 86px minmax(0, 1fr); gap: 12px; padding: 14px 0; align-items: stretch; }
+  .upcoming-date { grid-row: 1 / span 2; width: 86px; height: 100%; min-height: 96px; }
+  .upcoming-date strong { font-size: 36px; }
+  .upcoming-event-info { grid-column: 2; grid-row: 1; }
+  .upcoming-event-meta { font-size: 9px; }
+  .upcoming-what { font-size: 10px; }
+  .upcoming-event-info .brand-line { margin-top: 4px; font-size: 10px; }
+  .upcoming-alert { grid-column: 2; grid-row: 2; }
   .upcoming-alert .ticket-main, .upcoming-alert .ticket-stub { height: 62px; }
   .upcoming-alert .ticket-action { font-size: 14px; }
-  .upcoming-event-info h3 { font-size: 21px; }
+  .upcoming-event-info h3 { font-size: 18px; }
   .organizer-callout { align-items: flex-start; flex-direction: column; gap: 18px; margin-top: 24px; padding: 22px 18px; }
   .join-form { margin-top: 23px; padding: 17px 13px; }
   .join-form-grid { grid-template-columns: 1fr; gap: 14px; }
   .join-form-wide { grid-column: auto; }
   .join-form-actions { align-items: center; flex-direction: column; }
-  .join-form-actions > span { text-align: center; }
+  .join-form-actions > span { align-self: flex-start; width: 100%; text-align: left; }
   .account-overview { grid-template-columns: 1fr; gap: 27px; padding-block: 28px; }
   .gum-machine { transform: scale(.9); transform-origin: top center; margin-bottom: -18px; }
   .account-overview-copy h1 { font-size: clamp(38px, 12vw, 59px); }

@@ -213,7 +213,7 @@ export function FreebiesLanding() {
             <div className="appli-copy">
               <span className="appli-kicker">L’appli Freebies</span>
               <h2 id="appli-heading">Le gratuit,<br />dans ta poche.</h2>
-              <p className="appli-text">Télécharge l’appli : tu vois les pop-ups autour de toi, tu détaches ton ticket, tu y vas.</p>
+              <p className="appli-text">Tu vois les pop-ups autour de toi, tu détaches ton ticket, tu y vas.</p>
               <div className="appli-stores">
                 <a href="#">App Store</a>
                 <a href="#">Google Play</a>
