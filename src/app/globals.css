@@ -171,7 +171,8 @@ a { color: inherit; }
   border-radius: 12px 0 0 12px; background: var(--ticket-color); gap: 5px;
 }
 .ticket-kicker, .stub-admit, .stub-code, .stub-brand { font: 8px var(--font-space-mono), monospace; letter-spacing: .035em; }
-.ticket-action { display: block; min-height: 2.1em; font: 15px/1.05 var(--font-archivo), Impact, sans-serif; }
+.ticket-action { display: block; font: 15px/1.05 var(--font-archivo), Impact, sans-serif; }
+.ticket-compact .ticket-action { min-height: 2.1em; }
 .ticket-event-name { max-width: 100%; overflow: hidden; color: #35332f; font: 9px var(--font-space-mono), monospace; text-overflow: ellipsis; white-space: nowrap; }
 .ticket-stub {
   width: 30%; height: 82px; flex: 0 0 30%; align-items: center; gap: 5px; padding: 7px 4px;
@@ -242,10 +243,10 @@ a { color: inherit; }
 .join-page > a + a { padding: 8px 0; background: transparent; color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
 .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); }
-.how-grid article { min-height: 120px; display: flex; align-items: center; justify-content: flex-start; gap: 14px; padding: 26px 18px; text-align: center; }
+.how-grid article { min-height: 120px; display: flex; align-items: center; justify-content: flex-start; gap: 16px; padding: 26px 18px; text-align: left; }
 .how-grid article + article { border-left: 1px solid var(--line); }
 .how-num { font-family: var(--font-archivo), Impact, sans-serif; font-size: clamp(36px, 4.5vw, 56px); line-height: 1; letter-spacing: -.03em; }
-.how-grid h3 { margin: 0; flex: 1; font: 24px/1.25 var(--font-archivo), Impact, sans-serif; text-transform: uppercase; text-wrap: balance; }
+.how-grid h3 { margin: 0; flex: 0 1 auto; font: 24px/1.25 var(--font-archivo), Impact, sans-serif; text-transform: uppercase; text-wrap: balance; }
 .page-footer { display: flex; justify-content: space-between; gap: 14px; padding: 18px 0 24px; font: 10px var(--font-space-mono), monospace; }
 .theme-home .page-footer { margin-top: 24px; padding-top: 0; }
 .footer-reserved { color: var(--accent); }
