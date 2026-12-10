@@ -397,6 +397,12 @@ a { color: inherit; }
 .shop-tool-label { font: 10px var(--font-space-mono), monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .shop-tool-sep { width: 1px; height: 22px; background: color-mix(in srgb, var(--ink) 35%, transparent); }
 .shop-chip-fav { display: inline-flex; align-items: center; gap: 6px; }
+@media (max-width: 900px) {
+  .shop-tool-sep { display: none; }
+}
+@media (max-width: 600px) {
+  .shop-toolbar { display: grid; justify-items: start; gap: 12px; }
+}
 .shop-chip { padding: 6px 12px; border: 1px solid var(--ink); border-radius: 999px; background: transparent; font: 10px var(--font-space-mono), monospace; cursor: pointer; transition: background .2s, color .2s; }
 .shop-chip:hover { background: #eee9df; }
 .shop-chip.is-active { color: var(--paper); background: var(--ink); }

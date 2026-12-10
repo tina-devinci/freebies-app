@@ -17,8 +17,8 @@ const PRICE_BANDS = [
 
 const SORTS = [
   { id: "recent", label: "Récents" },
-  { id: "price-asc", label: "Prix ↑" },
-  { id: "price-desc", label: "Prix ↓" },
+  { id: "price-asc", label: "Moins cher" },
+  { id: "price-desc", label: "Plus cher" },
 ] as const;
 
 const FAMILIES = ["Tout", "Neutres", "Bleus", "Roses", "Rouges", "Noirs"] as const;
