@@ -641,5 +641,10 @@ a { color: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
+.shop-locked { min-height: 62vh; display: grid; place-content: center; gap: 14px; padding-block: 60px; text-align: center; }
+.shop-locked h2 { margin: 0; font-family: var(--font-archivo), Impact, sans-serif; font-size: clamp(34px, 5vw, 58px); line-height: 1; text-transform: uppercase; letter-spacing: -.02em; }
+.shop-locked p { max-width: 520px; margin: 0 auto; font-size: 13px; line-height: 1.7; }
+.shop-locked .shop-btn { justify-self: center; }
+.shop-locked .shop-note { font-size: 10px; }
 .shop-sheet-crop { position: absolute; inset: 0; overflow: hidden; background: #fff; }
 .shop-sheet-crop img { max-width: none; }

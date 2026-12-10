@@ -137,7 +137,7 @@ export function AccountPage() {
   return (
     <div className="theme-home account-theme">
       <main className="editorial-shell">
-        <SiteHeader active="account" topRightText={pseudo ? `Connectée : ${pseudo}` : "Compte visiteur"} />
+        <SiteHeader active="account" topRightText={pseudo ? `Connecté·e : ${pseudo}` : "Compte visiteur"} />
 
         <section className="account-overview" aria-labelledby="account-title">
           <GumMachine tickets={tickets} />

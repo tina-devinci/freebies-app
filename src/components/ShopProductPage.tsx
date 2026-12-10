@@ -6,6 +6,8 @@ import { Heart } from "lucide-react";
 import { useState } from "react";
 import { SiteHeader } from "./SiteHeader";
 import type { ShopProduct } from "@/data/shop";
+import { merchAccess } from "@/data/shop";
+import { ShopLocked } from "./ShopLocked";
 import { toggleFavorite, useFreebiesStore } from "@/lib/store";
 
 // petite pile quotidienne déterministe : la même journée affiche le même stock
@@ -17,13 +19,15 @@ function dayStock(id: string) {
 
 export function ShopProductPage({ product }: { product: ShopProduct }) {
   const [shot, setShot] = useState(0);
-  const { favs } = useFreebiesStore();
+  const { favs, pseudo } = useFreebiesStore();
   const isFav = favs.includes(product.id);
   const colorLinkedToShots = product.images.length === product.colors.length && product.images.length > 1;
   const sheet = product.sheet;
   // une seule image = une planche grille : chaque coloris est découpé dans sa case
   const cellMode = Boolean(sheet) && product.images.length === 1;
   const linked = colorLinkedToShots || cellMode;
+
+  if (!merchAccess(pseudo)) return <ShopLocked />;
 
   return (
     <div className="theme-home">

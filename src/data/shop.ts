@@ -145,6 +145,15 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   },
 ];
 
+// espaces réservés : le merch ne s’affiche que pour ces pseudos (sans sensitive à la casse)
+export const MERCH_ALLOWED = ["tina", "nancy", "mialy", "rishan"];
+
+export function merchAccess(pseudo: string | null): boolean {
+  if (!pseudo) return false;
+  const name = pseudo.trim().toLowerCase();
+  return MERCH_ALLOWED.includes(name);
+}
+
 export const AMBASSADOR_BANNER = {
   image: "/images/shop/ambassadeurs.png",
   kicker: "PR · Ambassadeurs",

@@ -5,7 +5,8 @@ import Link from "next/link";
 import { Heart } from "lucide-react";
 import { useMemo, useState } from "react";
 import { SiteHeader } from "./SiteHeader";
-import { AMBASSADOR_BANNER, SHOP_PRODUCTS } from "@/data/shop";
+import { AMBASSADOR_BANNER, SHOP_PRODUCTS, merchAccess } from "@/data/shop";
+import { ShopLocked } from "./ShopLocked";
 import { toggleFavorite, useFreebiesStore } from "@/lib/store";
 
 const PRICE_BANDS = [
@@ -31,7 +32,7 @@ export function ShopPage() {
   const [sort, setSort] = useState<SortMode>("recent");
   const [family, setFamily] = useState<(typeof FAMILIES)[number]>("Tout");
   const [onlyFavs, setOnlyFavs] = useState(false);
-  const { favs } = useFreebiesStore();
+  const { favs, pseudo } = useFreebiesStore();
 
   const products = useMemo(() => {
     const filtered = SHOP_PRODUCTS.filter((product) => {
@@ -46,6 +47,8 @@ export function ShopPage() {
     if (sort === "price-desc") return [...filtered].sort((a, b) => b.price - a.price);
     return filtered; // ordre du tableau = nouveauté récente d'abord
   }, [priceBand, sort, family, onlyFavs, favs]);
+
+  if (!merchAccess(pseudo)) return <ShopLocked />;
 
   return (
     <div className="theme-home">

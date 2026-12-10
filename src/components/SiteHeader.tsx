@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { Menu, UserRound, X } from "lucide-react";
 import { useState } from "react";
+import { merchAccess } from "@/data/shop";
+import { useFreebiesStore } from "@/lib/store";
 
 export type ActiveNavPage = "home" | "upcoming" | "join" | "shop" | "account";
 
 interface SiteHeaderProps {
-  active: ActiveNavPage;
+  active?: ActiveNavPage;
   pinkLogo?: boolean;
   topRightText?: string;
 }
@@ -21,6 +23,8 @@ const NAV_ITEMS: { label: string; href: string; id: ActiveNavPage }[] = [
 
 export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { pseudo } = useFreebiesStore();
+  const allowedMerch = merchAccess(pseudo);
 
   return (
     <>
@@ -71,7 +75,7 @@ export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeade
         className={`main-nav${active === "account" ? " main-nav--account" : ""}${menuOpen ? " is-open" : ""}`}
         aria-label="Navigation principale"
       >
-        {[...NAV_ITEMS, ...(active === "account" ? [{ label: "Mon compte", href: "/mon-compte", id: "account" as const }] : [])].map((item) => (
+        {[...NAV_ITEMS.filter((item) => item.id !== "shop" || allowedMerch), ...(active === "account" ? [{ label: "Mon compte", href: "/mon-compte", id: "account" as const }] : [])].map((item) => (
           <Link
             key={item.id}
             href={item.href}
