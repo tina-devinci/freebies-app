@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
   CATEGORY_COLORS,
@@ -12,6 +12,7 @@ import {
 } from "@/data/events";
 import { Ticket } from "./Ticket";
 import { SiteHeader } from "./SiteHeader";
+import { toggleTicket, useFreebiesStore } from "@/lib/store";
 
 const FEATURED_IDS = ["org1", "nin1", "audi1", "tei1", "race1", "rhode1", "vin1", "skin2", "pur1"];
 const FEATURED_EVENTS = FEATURED_IDS
@@ -80,14 +81,14 @@ function EventTicket({
 }: {
   event: PopUpEvent;
   reservedIds: Set<string>;
-  reserve: (eventId: string) => void;
+  reserve: (event: PopUpEvent) => void;
   compact?: boolean;
 }) {
   return (
     <Ticket
       event={event}
       reserved={reservedIds.has(event.id)}
-      onReserve={() => reserve(event.id)}
+      onReserve={() => reserve(event)}
       compact={compact}
     />
   );
@@ -96,16 +97,23 @@ function EventTicket({
 export function FreebiesLanding() {
   const [activeFilter, setActiveFilter] = useState<EventFilter>("Tout");
   const [activeSlide, setActiveSlide] = useState(0);
-  const [reservedIds, setReservedIds] = useState<Set<string>>(() => new Set());
   const [showAllEvents, setShowAllEvents] = useState(false);
+  const store = useFreebiesStore();
+  const reservedIds = useMemo(() => new Set(store.tickets.map((ticket) => ticket.id)), [store.tickets]);
 
-  // Keep this action as the single integration point for a future reservation API.
-  const reserve = (eventId: string) => {
-    setReservedIds((current) => {
-      const next = new Set(current);
-      if (next.has(eventId)) next.delete(eventId);
-      else next.add(eventId);
-      return next;
+  // Single integration point for reservations: localStorage keeps landing and Mon compte in sync.
+  const reserve = (event: PopUpEvent) => {
+    toggleTicket({
+      id: event.id,
+      title: event.title,
+      cat: event.cat,
+      code: event.code,
+      img: event.img,
+      alt: event.alt,
+      what: event.what,
+      when: event.when,
+      where: event.where,
+      wait: event.wait,
     });
   };
 

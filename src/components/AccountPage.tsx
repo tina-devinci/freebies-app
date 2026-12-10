@@ -4,83 +4,135 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState, type CSSProperties } from "react";
 import { SiteHeader } from "@/components/SiteHeader";
+import { PseudoForm } from "@/components/PseudoForm";
 import { CATEGORY_COLORS } from "@/data/events";
-import { ACCOUNT_ALERTS, ACCOUNT_TICKETS, RECOVERED_FREEBIES } from "@/data/account";
+import { removeTicket, savePseudo, useFreebiesStore, type TicketSnapshot } from "@/lib/store";
 
 const DISPLAY_COUNT = 2;
 
-function GumMachine({ cancelledIds }: { cancelledIds: Set<string> }) {
-  const activeTickets = ACCOUNT_TICKETS.filter((ticket) => !cancelledIds.has(ticket.id));
-  const balls = [
-    ...activeTickets.map((ticket) => ({ id: ticket.id, cat: ticket.cat })),
-    ...RECOVERED_FREEBIES.map((freebie) => ({ id: freebie.id, cat: freebie.cat })),
-  ];
+const DOW_SHORT: Record<string, string> = {
+  lundi: "Lun", mardi: "Mar", mercredi: "Mer", jeudi: "Jeu", vendredi: "Ven", samedi: "Sam", dimanche: "Dim",
+};
+const MONTH_PREFIXES: Array<[string, number]> = [
+  ["janv", 0], ["févr", 1], ["mars", 2], ["avr", 3], ["mai", 4], ["juin", 5],
+  ["juil", 6], ["août", 7], ["sept", 8], ["oct", 9], ["nov", 10], ["déc", 11],
+];
 
+function parseWhen(when: string) {
+  const [datePart] = when.split("·");
+  const match = datePart?.trim().match(/^([A-Za-zéû]+)\s+(\d{1,2})(?:er)?\s*\.?\s*([A-Za-zéû]+)\.?/i);
+  if (!match) return { date: null, dow: "", day: "", month: "" };
+  const [, dowWord, dayStr, monthWordRaw] = match;
+  const monthIndex = MONTH_PREFIXES.find(([prefix]) => monthWordRaw.toLowerCase().startsWith(prefix))?.[1];
+  // Dataset era: October–December belong to 2026, the following months to 2027.
+  const year = monthIndex !== undefined && monthIndex >= 9 ? 2026 : 2027;
+  return {
+    date: monthIndex === undefined ? null : new Date(year, monthIndex, Number(dayStr)),
+    dow: DOW_SHORT[dowWord.toLowerCase()] ?? dowWord,
+    day: dayStr,
+    month: monthWordRaw.charAt(0).toUpperCase() + monthWordRaw.slice(1),
+  };
+}
+
+function countdownLabel(date: Date | null) {
+  if (!date) return "";
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const days = Math.round((date.getTime() - today.getTime()) / 86_400_000);
+  if (days === 0) return "Aujourd’hui";
+  if (days === 1) return "Dans 1 jour";
+  if (days > 1) return `Dans ${days} jours`;
+  return "Passé";
+}
+
+function GumMachine({ tickets }: { tickets: TicketSnapshot[] }) {
   return (
     <figure className="account-machine-figure">
-      <div className="gum-machine" role="img" aria-label={`Machine à freebies contenant ${balls.length} boules`}>
+      <div className="gum-machine" role="img" aria-label={`Machine à freebies contenant ${tickets.length} boules`}>
         <div className="gum-machine-cap" />
         <div className="gum-machine-globe">
           <span className="gum-machine-glass-shine" />
           <div className="gum-machine-balls">
-            {balls.map((ball, index) => (
+            {tickets.map((ticket, index) => (
               <span
                 className="gum-ball"
-                key={`${ball.id}-${index}`}
-                style={{ backgroundColor: CATEGORY_COLORS[ball.cat], "--ball-index": index } as CSSProperties}
+                key={`${ticket.id}-${index}`}
+                style={{ backgroundColor: CATEGORY_COLORS[ticket.cat], "--ball-index": index } as CSSProperties}
               />
             ))}
           </div>
         </div>
         <div className="gum-machine-neck" />
         <div className="gum-machine-base">
-          <span className="gum-machine-coin"><i /></span>
-          <span className="gum-machine-hatch" />
+          <div className="gum-machine-coin"><i /></div>
+          <div className="gum-machine-hatch" />
         </div>
         <div className="gum-machine-foot" />
       </div>
       <figcaption>
         <strong>Ta machine à freebies</strong>
-        <span>1 boule = 1 freebie détaché ou récupéré</span>
+        <span>{tickets.length} boule{tickets.length === 1 ? "" : "s"} = autant de freebie{tickets.length === 1 ? "" : "s"} détaché{tickets.length === 1 ? "" : "s"}</span>
       </figcaption>
     </figure>
   );
 }
 
 export function AccountPage() {
-  const [cancelledIds, setCancelledIds] = useState<Set<string>>(() => new Set());
   const [showAll, setShowAll] = useState(false);
-  const tickets = useMemo(() => [...ACCOUNT_TICKETS].sort((a, b) => a.date.localeCompare(b.date)), []);
-  const visibleTickets = showAll ? tickets : tickets.slice(0, DISPLAY_COUNT);
-  const activeCount = ACCOUNT_TICKETS.length - cancelledIds.size;
+  const [editingPseudo, setEditingPseudo] = useState(false);
+  const { pseudo, tickets, alerts } = useFreebiesStore();
 
-  // Integration point for a future cancellation endpoint.
-  const cancelTicket = (id: string) => {
-    setCancelledIds((current) => {
-      const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  };
+  const rows = useMemo(
+    () => tickets
+      .map((ticket) => {
+        const parts = parseWhen(ticket.when);
+        return { ...ticket, parts, countdown: countdownLabel(parts.date), hours: ticket.when.split("·")[1]?.trim() ?? "" };
+      })
+      .sort((first, second) => (first.parts.date?.getTime() ?? first.savedAt) - (second.parts.date?.getTime() ?? second.savedAt)),
+    [tickets],
+  );
+  const visibleTickets = showAll ? rows : rows.slice(0, DISPLAY_COUNT);
+  const topCategory = useMemo(() => {
+    if (!rows.length) return null;
+    const counts = new Map<string, number>();
+    rows.forEach((row) => counts.set(row.cat, (counts.get(row.cat) ?? 0) + 1));
+    return [...counts.entries()].sort((a, b) => b[1] - a[1])[0][0];
+  }, [rows]);
 
   return (
     <div className="theme-home account-theme">
       <main className="editorial-shell">
-        <SiteHeader active="account" topRightText="Connectée : léa@mail.fr" />
+        <SiteHeader active="account" topRightText={pseudo ? `Connectée : ${pseudo}` : "Compte visiteur"} />
 
         <section className="account-overview" aria-labelledby="account-title">
-          <GumMachine cancelledIds={cancelledIds} />
+          <GumMachine tickets={tickets} />
           <div className="account-overview-copy">
             <span className="section-index">Mon compte</span>
-            <h1 id="account-title">Tous tes tickets, dans l’ordre</h1>
-            <p className="account-lede">Retrouve tes réservations à venir, tes alertes et les freebies déjà récupérés.</p>
+            <h1 id="account-title">{pseudo ? `Salut ${pseudo}, tous tes tickets` : "Tous tes tickets, dans l’ordre"}</h1>
+            <p className="account-lede">Retrouve tes réservations à venir et tes alertes. Tout est enregistré sur cet appareil, rien n’est partagé.</p>
             <div className="account-stats" aria-label="Résumé du compte">
-              <div><strong>{activeCount}</strong><span>À venir</span></div>
-              <div><strong>{ACCOUNT_ALERTS.length}</strong><span>Alertes</span></div>
-              <div><strong>{RECOVERED_FREEBIES.length}</strong><span>Récupérés</span></div>
+              <div><strong>{tickets.length}</strong><span>À venir</span></div>
+              <div><strong>{alerts.length}</strong><span>Alertes</span></div>
+              <div><strong>0</strong><span>Récupérés</span></div>
             </div>
-            <p className="account-preference">Ta catégorie préférée : <strong>Merch</strong> <span>·</span> Ton quartier : <strong>Paris 9e</strong></p>
+            <p className="account-preference">
+              Ta catégorie préférée : <strong>{topCategory ?? "—"}</strong>
+              {!pseudo && <><span>·</span> Mode visiteur : entre ton pseudo pour rattacher tes tickets</>}
+            </p>
+            {(pseudo || editingPseudo) && (
+              <button type="button" className="account-pseudo-toggle" onClick={() => setEditingPseudo((value) => !value)}>
+                {editingPseudo ? "Fermer" : pseudo ? "Changer de pseudo" : "Choisir un pseudo"}
+              </button>
+            )}
+            {(!pseudo || editingPseudo) && (
+              <div className="account-pseudo-block">
+                <PseudoForm
+                  initial={pseudo ?? ""}
+                  submitLabel={pseudo ? "Rattacher" : "C’est parti"}
+                  onSubmit={(value) => { savePseudo(value); setEditingPseudo(false); }}
+                />
+              </div>
+            )}
           </div>
         </section>
 
@@ -89,37 +141,40 @@ export function AccountPage() {
             <h2 id="tickets-title">Mes tickets à venir</h2>
             <p>Classés du plus proche au plus lointain</p>
           </div>
-          <div className="account-ticket-list">
-            {visibleTickets.map((ticket, index) => {
-              const cancelled = cancelledIds.has(ticket.id);
-              return (
-                <article className={`account-ticket-row${cancelled ? " is-cancelled" : ""}`} key={ticket.id}>
-                  <div className="account-date" style={{ backgroundColor: CATEGORY_COLORS[ticket.cat] }} aria-label={`${ticket.dow} ${ticket.day} ${ticket.month}`}>
-                    <span>{ticket.dow}</span><strong>{ticket.day}</strong><span>{ticket.month}</span>
+          {rows.length === 0 ? (
+            <p className="account-empty">Aucun ticket pour l’instant. Détache ton premier ticket sur <Link href="/">la page d’accueil</Link>.</p>
+          ) : (
+            <div className="account-ticket-list">
+              {visibleTickets.map((ticket, index) => (
+                <article className="account-ticket-row" key={ticket.id}>
+                  <div className="account-date" style={{ backgroundColor: CATEGORY_COLORS[ticket.cat] }} aria-label={`${ticket.parts.dow} ${ticket.parts.day} ${ticket.parts.month}`}>
+                    <span>{ticket.parts.dow}</span><strong>{ticket.parts.day}</strong><span>{ticket.parts.month}</span>
                   </div>
                   <div className="account-event-photo">
-                    <Image src={ticket.image} alt={ticket.alt} fill sizes="(max-width: 700px) 100vw, 170px" quality={90} />
+                    {ticket.img
+                      ? <Image src={ticket.img} alt={ticket.alt} fill sizes="(max-width: 700px) 100vw, 170px" quality={90} />
+                      : <span style={{ backgroundColor: CATEGORY_COLORS[ticket.cat] }} />}
                   </div>
                   <div className="account-event-info">
-                    <span className={`account-countdown${cancelled ? " is-cancelled" : ""}`}>{cancelled ? "Annulé · place libérée" : ticket.countdown}</span>
+                    <span className="account-countdown">{ticket.countdown}</span>
                     <h3>{ticket.title}</h3>
-                    <p className="account-offer">{ticket.offer}</p>
-                    <p className="account-event-details"><span>Quand : {ticket.hours}</span><span>Où : {ticket.where}</span><span>Attente : {ticket.wait}</span></p>
+                    <p className="account-offer">{ticket.what}</p>
+                    <p className="account-event-details"><span>Quand : {ticket.when.split("·")[0].trim()}</span><span>Où : {ticket.where}</span><span>Attente : ~{ticket.wait} min</span></p>
                   </div>
-                  <div className={`account-stub${cancelled ? " is-cancelled" : ""}`} style={{ "--ticket-color": CATEGORY_COLORS[ticket.cat], "--stub-angle": `${(index % 4) * 3 - 5}deg` } as CSSProperties} aria-label={`Ticket ${ticket.code}${cancelled ? ", annulé" : ", gardé"}`}>
-                    <span>ADMIT ONE</span><strong>{ticket.code}</strong><b>{cancelled ? "Annulé" : "Gardé ✓"}</b>
+                  <div className="account-stub" style={{ "--ticket-color": CATEGORY_COLORS[ticket.cat], "--stub-angle": `${(index % 4) * 3 - 5}deg` } as CSSProperties} aria-label={`Ticket ${ticket.code}, gardé`}>
+                    <span>ADMIT ONE</span><strong>{ticket.code}</strong><b>Gardé ✓</b>
                   </div>
                   <div className="account-row-actions">
                     <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(ticket.where)}`} target="_blank" rel="noreferrer">Itinéraire</a>
-                    <button type="button" className={cancelled ? "account-resume" : ""} onClick={() => cancelTicket(ticket.id)}>{cancelled ? "Reprendre" : "Annuler"}</button>
+                    <button type="button" onClick={() => removeTicket(ticket.id)}>Annuler</button>
                   </div>
                 </article>
-              );
-            })}
-          </div>
-          {tickets.length > DISPLAY_COUNT && (
+              ))}
+            </div>
+          )}
+          {rows.length > DISPLAY_COUNT && (
             <button type="button" className="account-show-more" aria-expanded={showAll} onClick={() => setShowAll((value) => !value)}>
-              {showAll ? "Réduire ↑" : `Tout voir (${tickets.length - DISPLAY_COUNT} autres tickets) ↓`}
+              {showAll ? "Réduire ↑" : `Tout voir (${rows.length - DISPLAY_COUNT} autres tickets) ↓`}
             </button>
           )}
         </section>
@@ -129,14 +184,18 @@ export function AccountPage() {
             <h2 id="alerts-title">Mes alertes</h2>
             <Link href="/a-venir">Voir tous les événements à venir <span aria-hidden="true">→</span></Link>
           </div>
-          <div className="account-alert-grid">
-            {ACCOUNT_ALERTS.map((alert) => (
-              <article className="account-alert-card" key={alert.id}>
-                <div className="account-alert-date" style={{ backgroundColor: CATEGORY_COLORS[alert.cat] }}><span>{alert.dow}</span><strong>{alert.day}</strong><span>{alert.month}</span></div>
-                <div><span className="category-badge" style={{ backgroundColor: CATEGORY_COLORS[alert.cat] }}>{alert.cat}</span><h3>{alert.title}</h3><p>Tickets dès le {alert.opens} · <strong>Alerte activée ✓</strong></p></div>
-              </article>
-            ))}
-          </div>
+          {alerts.length === 0 ? (
+            <p className="account-empty">Aucune alerte activée. Pose une oreille sur la page <Link href="/a-venir">À venir</Link>.</p>
+          ) : (
+            <div className="account-alert-grid">
+              {alerts.map((alert) => (
+                <article className="account-alert-card" key={alert.id}>
+                  <div className="account-alert-date" style={{ backgroundColor: CATEGORY_COLORS[alert.cat] }}><span>{alert.dow}</span><strong>{alert.day}</strong><span>{alert.month}</span></div>
+                  <div><span className="category-badge" style={{ backgroundColor: CATEGORY_COLORS[alert.cat] }}>{alert.cat}</span><h3>{alert.title}</h3><p>Tickets dès le {alert.opens} · <strong>Alerte activée ✓</strong></p></div>
+                </article>
+              ))}
+            </div>
+          )}
         </section>
 
         <section className="account-section account-recovered" aria-labelledby="recovered-title">
@@ -144,19 +203,12 @@ export function AccountPage() {
             <h2 id="recovered-title">Déjà récupérés</h2>
             <p>Ta collection de talons</p>
           </div>
-          <div className="recovered-grid">
-            {RECOVERED_FREEBIES.map((freebie) => (
-              <article className="recovered-card" key={freebie.id}>
-                <div className="recovered-photo"><Image src={freebie.image} alt={freebie.alt} fill sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw" quality={90} /><span>Récupéré</span></div>
-                <div className="recovered-copy"><span className="recovered-date">{freebie.dow} {freebie.day} {freebie.month} · {freebie.cat}</span><h3>{freebie.title}</h3><p>{freebie.offer}</p></div>
-              </article>
-            ))}
-          </div>
+          <p className="account-empty">Aucun talon récupéré pour l’instant — tes freebies détachés apparaîtront ici une fois récupérés.</p>
         </section>
 
         <footer className="page-footer">
           <span>Freebies · Paris · 2026</span>
-          <span>Maquette · compte et événements fictifs, photos d’illustration</span>
+          <span>Maquette · données de compte enregistrées sur cet appareil</span>
         </footer>
       </main>
     </div>

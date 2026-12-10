@@ -1,26 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { CATEGORY_COLORS, CATEGORIES, type EventFilter } from "@/data/events";
-import { UPCOMING_EVENTS, UPCOMING_MONTHS, type UpcomingMonth } from "@/data/upcoming";
+import { UPCOMING_EVENTS, UPCOMING_MONTHS, type UpcomingEvent, type UpcomingMonth } from "@/data/upcoming";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Ticket } from "@/components/Ticket";
+import { toggleAlert as persistAlert, useFreebiesStore } from "@/lib/store";
 
 const FILTERS: EventFilter[] = ["Tout", ...CATEGORIES];
 
 export default function UpcomingPage() {
   const [activeMonth, setActiveMonth] = useState<UpcomingMonth>("Janvier");
   const [activeCategory, setActiveCategory] = useState<EventFilter>("Tout");
-  const [alerts, setAlerts] = useState<Set<string>>(() => new Set());
+  const store = useFreebiesStore();
+  const alertIds = useMemo(() => new Set(store.alerts.map((alert) => alert.id)), [store.alerts]);
 
-  // Keep this action as the single integration point for future alerts or notifications.
-  const toggleAlert = (eventId: string) => {
-    setAlerts((current) => {
-      const next = new Set(current);
-      if (next.has(eventId)) next.delete(eventId);
-      else next.add(eventId);
-      return next;
+  // Single integration point for alerts: localStorage keeps À venir and Mon compte in sync.
+  const toggleAlert = (event: UpcomingEvent) => {
+    persistAlert({
+      id: event.id,
+      title: event.title,
+      cat: event.cat,
+      opens: event.opens,
+      dow: event.dow,
+      day: event.day,
+      month: event.month,
     });
   };
 
@@ -86,7 +91,7 @@ export default function UpcomingPage() {
 
         <div className="upcoming-list" aria-live="polite">
           {visibleEvents.length ? visibleEvents.map((event) => {
-            const alertActive = alerts.has(event.id);
+            const alertActive = alertIds.has(event.id);
             return (
               <article className="upcoming-event-row" key={event.id}>
                 <div className="upcoming-date" style={{ backgroundColor: CATEGORY_COLORS[event.cat] }} aria-label={`${event.dow} ${event.day} ${event.month}`}>
@@ -109,7 +114,7 @@ export default function UpcomingPage() {
                   <Ticket
                     event={event}
                     reserved={alertActive}
-                    onReserve={() => toggleAlert(event.id)}
+                    onReserve={() => toggleAlert(event)}
                     variant="alert"
                     opens={event.opens}
                   />
