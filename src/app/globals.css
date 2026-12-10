@@ -375,6 +375,7 @@ a { color: inherit; }
 .pseudo-form button:hover { background: var(--accent); }
 .pseudo-hint, .pseudo-error { margin: 0; font: 10px/1.5 var(--font-space-mono), monospace; }
 .pseudo-error { color: var(--accent); }
+.pseudo-note { margin: 0; font: 11px/1.6 var(--font-space-mono), monospace; color: var(--muted); }
 .account-pseudo-toggle { padding: 8px 14px; border: 1px solid var(--ink); border-radius: 99px; background: transparent; color: var(--ink); font: 10px var(--font-space-mono), monospace; cursor: pointer; }
 .account-pseudo-toggle:hover { background: var(--ink); color: var(--paper); }
 .account-pseudo-block { margin-top: 4px; }

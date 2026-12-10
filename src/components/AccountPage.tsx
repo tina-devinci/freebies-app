@@ -156,14 +156,17 @@ export function AccountPage() {
             </p>
             {(pseudo || editingPseudo) && (
               <button type="button" className="account-pseudo-toggle" onClick={() => setEditingPseudo((value) => !value)}>
-                {editingPseudo ? "Fermer" : pseudo ? "Changer de nom" : "Choisir un nom"}
+                {editingPseudo ? "Annuler" : pseudo ? "Changer de nom" : "Choisir un nom"}
               </button>
             )}
             {(!pseudo || editingPseudo) && (
               <div className="account-pseudo-block">
+                {pseudo && editingPseudo && (
+                  <p className="pseudo-note">Tes tickets, alertes et favoris sont rattachés à ce nom : il suffit de l’enregistrer pour qu’ils suivent.</p>
+                )}
                 <PseudoForm
                   initial={pseudo ?? ""}
-                  submitLabel={pseudo ? "Rattacher" : "C’est parti"}
+                  submitLabel={pseudo ? "Valider le nouveau nom" : "C’est parti"}
                   onSubmit={(value) => { savePseudo(value); setEditingPseudo(false); }}
                 />
               </div>
