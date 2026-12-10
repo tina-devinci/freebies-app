@@ -177,7 +177,7 @@ a { color: inherit; }
   border-radius: 12px 0 0 12px; background: var(--ticket-color); gap: 5px;
 }
 .ticket-kicker, .stub-admit, .stub-code, .stub-brand { font: 8px var(--font-space-mono), monospace; letter-spacing: .035em; }
-.ticket-action { font: 15px/1.05 var(--font-archivo), Impact, sans-serif; }
+.ticket-action { display: block; min-height: 2.1em; font: 15px/1.05 var(--font-archivo), Impact, sans-serif; }
 .ticket-event-name { max-width: 100%; overflow: hidden; color: #35332f; font: 9px var(--font-space-mono), monospace; text-overflow: ellipsis; white-space: nowrap; }
 .ticket-stub {
   width: 30%; height: 82px; flex: 0 0 30%; align-items: center; gap: 5px; padding: 7px 4px;
@@ -187,12 +187,15 @@ a { color: inherit; }
 .stub-admit { font-size: 7px; }
 .stub-code { font-size: 10px; font-weight: 700; }
 .stub-brand { font-size: 8px; }
-.event-ticket.is-reserved { min-height: 140px; }
-.event-ticket.is-reserved .ticket-stub { position: absolute; right: 6px; top: 50%; transform: translateY(-50%) rotate(10deg); z-index: 3; }
+.event-ticket.is-reserved .ticket-main {
+  flex: 0 0 calc(70% - 10px);
+  border-right: 2px dashed var(--accent);
+  border-top-right-radius: 12px; border-bottom-right-radius: 12px;
+}
+.event-ticket.is-reserved .ticket-stub { margin-left: 10px; transform: rotate(8deg); z-index: 3; filter: drop-shadow(2px 3px 0 rgb(26 26 26 / 0.15)); }
 .event-ticket:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 14px; }
 .ticket-compact { min-height: 76px; }
 .ticket-compact .ticket-main, .ticket-compact .ticket-stub { height: 76px; }
-.ticket-compact.is-reserved { min-height: 134px; }
 .ticket-compact .ticket-action { font-size: 13px; }
 .ticket-compact .ticket-main { padding-inline: 9px; }
 .ticket-compact .ticket-event-name { font-size: 8px; }
