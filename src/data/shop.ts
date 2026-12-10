@@ -7,6 +7,8 @@ export interface ShopProduct {
   id: string;
   name: string;
   price: number;
+  /** familles de couleurs disponibles, pour filtrer la vitrine */
+  families: string[];
   /** planche grille à découper par coloris quand le produit en a une seule image */
   sheet?: { cols: number; rows: number };
   description: string;
@@ -20,6 +22,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "casquette",
     name: "Casquette « Freebies »",
     price: 25,
+    families: ["Neutres", "Bleus", "Roses", "Rouges", "Noirs"],
     sheet: { cols: 3, rows: 2 },
     description:
       "Casquette six panneaux en coton brossé, broderie FREEBIES sur le devant et fermeture ajustable. Tous les coloris sont déclenchés sur le visuel : choisis ton camp.",
@@ -43,6 +46,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "gourde",
     name: "Gourde isotherme « Freebies »",
     price: 29,
+    families: ["Neutres", "Bleus", "Roses", "Rouges", "Noirs"],
     sheet: { cols: 3, rows: 2 },
     description:
       "Gourde isotherme à double paroi 500 ml, finition acier brossé, capuchon étanche et porte-charm étoile. Frais 24 h, chaud 12 h — elle tient la journée comme les files d'attente aux pop-ups.",
@@ -66,6 +70,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "tasse",
     name: "Tasse « Freebies »",
     price: 14,
+    families: ["Neutres", "Bleus", "Roses", "Rouges"],
     sheet: { cols: 3, rows: 2 },
     description:
       "Tasse en grès émaillé 350 ml, impression FREEBIES cuite au four et anse confortable. Celle du café du matin avant d'aller chasser un drop.",
@@ -88,6 +93,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "tote-trendy",
     name: "Tote bag trendy « Freebies »",
     price: 12,
+    families: ["Roses", "Noirs"],
     description:
       "Tote bag ample en toile épaisse 12 oz, grand format sérigraphié et coutures renforcées. Celui qu'on balance sur l'épaule et qu'on ne rend plus.",
     details: [
@@ -105,6 +111,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "tote-essential",
     name: "Tote bag essential « Freebies »",
     price: 9,
+    families: ["Roses", "Noirs"],
     description:
       "Le basique du vestiaire : coton naturel non teint, impression minimale, format A4 accepté. Le FREEBIES du quotidien, sans ostentation.",
     details: [
@@ -122,6 +129,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     id: "tshirt",
     name: "T-shirt « Freebies »",
     price: 22,
+    families: ["Neutres", "Bleus"],
     description:
       "Jersey lourd 240 g, coupe boîte unisexe et sérigraphie FREEBIES poitrine. Lavé à l'envers, il traversera toutes les saisons des pop-ups.",
     details: [
