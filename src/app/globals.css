@@ -646,11 +646,11 @@ a { color: inherit; }
 }
 
 .shop-locked { position: relative; min-height: 72vh; display: grid; place-content: center; justify-items: center; padding-block: 96px; }
-.shop-locked-message { display: grid; gap: 14px; justify-items: center; }
+.shop-locked-message { position: relative; z-index: 1; display: grid; gap: 14px; justify-items: center; }
 .shop-locked-message p { margin: 0; max-width: 560px; font-size: 15px; line-height: 1.8; text-align: center; }
 .shop-locked-message p + p { color: var(--muted); }
 /* la mascotte reprend sa place d’origine : grande figure centrée derrière le message,
    mais avec le détourage transparent (fini les mélanges CSS qui cassaient le rendu) */
-.shop-locked-mascot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: min(88%, 620px); width: auto; opacity: .16; pointer-events: none; z-index: -1; }
+.shop-locked-mascot { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); height: min(88%, 620px); width: auto; opacity: .18; pointer-events: none; }
 .shop-sheet-crop { position: absolute; inset: 0; overflow: hidden; background: #fff; }
 .shop-sheet-crop img { max-width: none; }
