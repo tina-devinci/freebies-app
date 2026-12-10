@@ -42,7 +42,7 @@ function EventPhoto({
   const [unavailable, setUnavailable] = useState(!event.img);
   const imageSizes = className === "featured-image"
     ? "(max-width: 850px) 100vw, (max-width: 1200px) 50vw, 58vw"
-    : "(max-width: 600px) 100vw, (max-width: 850px) 50vw, (max-width: 1150px) 33vw, 25vw";
+    : "(max-width: 600px) 100vw, (max-width: 849px) 50vw, 33vw";
 
   if (!event.img || unavailable) {
     return (

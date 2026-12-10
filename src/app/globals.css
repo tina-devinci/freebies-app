@@ -114,7 +114,7 @@ a { color: inherit; }
 .filter-list button { padding: 8px 13px; border: 1px solid var(--ink); border-radius: 99px; background: transparent; font: 10px var(--font-space-mono), monospace; cursor: pointer; transition: background .2s, color .2s; }
 .filter-list button.active, .filter-list button:hover { color: var(--paper); background: var(--ink); }
 .theme-home .filter-list button { padding: 6px 14px; font-size: 12px; }
-.event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr)); gap: 56px 40px; }
+.event-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px 40px; }
 .event-card { min-width: 0; }
 .card-image { width: 100%; height: 300px; border-radius: 16px; }
 .card-image.photo-placeholder { min-height: 300px; border-radius: 16px; }
@@ -393,6 +393,7 @@ a { color: inherit; }
   .featured-image { height: min(560px, 75vw); min-height: 360px; }
   .featured-copy { gap: 20px; padding: 32px 0 0; }
   .featured-copy h3 { max-width: 720px; font-size: clamp(40px, 8vw, 66px); }
+  .event-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .social-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .upcoming-controls { align-items: flex-start; flex-direction: column; }
   .upcoming-filter-list { justify-content: flex-start; }
@@ -446,6 +447,7 @@ a { color: inherit; }
   .featured-image, .featured-image.photo-placeholder { height: clamp(140px, 40vw, 155px); min-height: 140px; max-height: 155px; }
   .featured-copy { padding-top: 0; }
   .featured-copy h3 { margin: 0; font-size: clamp(32px, 10vw, 42px); }
+  .event-grid { grid-template-columns: 1fr; }
   .event-card .ticket-main { padding-inline: 12px; }
   .event-card .ticket-event-name { font-size: 9px; }
   .social-heading > p { white-space: normal; }
