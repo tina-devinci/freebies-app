@@ -164,5 +164,5 @@ export const AMBASSADOR_BANNER = {
   gifts: ["Gourde", "Tote", "Tee", "Casquette"],
   note: "Pas de minimum. Juste l’amour du gratuit.",
   ctaLabel: "Postuler sur Instagram",
-  ctaHref: "https://www.instagram.com/freebies.paris/",
+  ctaHref: "https://www.instagram.com/freebies.paris?bqrl=MXdoNG44eGR4bzY4cQ==",
 };

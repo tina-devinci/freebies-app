@@ -24,7 +24,7 @@ export function JoinEventForm() {
       <div className="join-confirmation" role="status" aria-live="polite">
         <strong>Merci pour ta proposition.</strong>
         <span>La réception des demandes sera bientôt activée. Pour nous transmettre ta proposition dès maintenant :</span>
-        <a href="https://www.instagram.com/freebies.paris/" target="_blank" rel="noreferrer">Écris-nous sur Instagram ↗</a>
+        <a href="https://www.instagram.com/freebies.paris?bqrl=MXdoNG44eGR4bzY4cQ==" target="_blank" rel="noreferrer">Écris-nous sur Instagram ↗</a>
         <button type="button" onClick={() => setSubmitted(false)}>Modifier ma proposition</button>
       </div>
     );
