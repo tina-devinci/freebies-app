@@ -648,7 +648,8 @@ a { color: inherit; }
 }
 
 .shop-locked { position: relative; min-height: 72vh; display: grid; place-content: center; justify-items: center; padding-block: 96px; }
-.shop-locked > section { display: grid; justify-items: center; gap: 26px; }
+/* le bloc « OUPS » respire : il ne colle plus au filet de la navigation */
+.shop-locked > section { display: grid; justify-items: center; gap: 26px; margin-top: clamp(48px, 9vh, 96px); }
 .shop-locked-message { position: relative; z-index: 1; display: grid; gap: 14px; justify-items: center; }
 .shop-locked-title { margin: 0 0 6px; font-family: var(--font-archivo), Impact, sans-serif; font-size: clamp(24px, 4vw, 38px); line-height: 1.15; letter-spacing: -.01em; text-transform: uppercase; color: var(--ink); text-align: center; }
 .shop-locked-message p { margin: 0; max-width: 560px; font-size: 15px; line-height: 1.8; text-align: center; }
