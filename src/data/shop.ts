@@ -149,7 +149,8 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
 export const MERCH_BLOCKED = ["aps", "arthur", "rishan", "mathys"];
 
 export function merchAccess(pseudo: string | null): boolean {
-  if (!pseudo) return false;
+  // Invité·es et comptes vus : accès ouvert, seuls les pseudos bloqués sont exclus.
+  if (!pseudo || !pseudo.trim()) return true;
   const name = pseudo.trim().toLowerCase();
   return !MERCH_BLOCKED.includes(name);
 }
