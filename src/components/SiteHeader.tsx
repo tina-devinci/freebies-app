@@ -3,8 +3,6 @@
 import Link from "next/link";
 import { Menu, UserRound, X } from "lucide-react";
 import { useState, type CSSProperties } from "react";
-import { merchAccess } from "@/data/shop";
-import { useFreebiesStore } from "@/lib/store";
 
 export type ActiveNavPage = "home" | "upcoming" | "join" | "shop" | "account";
 
@@ -23,9 +21,9 @@ const NAV_ITEMS: { label: string; href: string; id: ActiveNavPage }[] = [
 
 export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { pseudo } = useFreebiesStore();
+  // « Merch » reste visible pour tout le monde ; seul l'accès à la page est restreint.
   const navItems = [
-    ...NAV_ITEMS.filter((item) => item.id !== "shop" || merchAccess(pseudo)),
+    ...NAV_ITEMS,
     ...(active === "account" ? [{ label: "Mon compte", href: "/mon-compte", id: "account" as const }] : []),
   ];
 
