@@ -650,6 +650,7 @@ a { color: inherit; }
 .shop-locked { position: relative; min-height: 72vh; display: grid; place-content: center; justify-items: center; padding-block: 96px; }
 .shop-locked > section { display: grid; justify-items: center; gap: 26px; }
 .shop-locked-message { position: relative; z-index: 1; display: grid; gap: 14px; justify-items: center; }
+.shop-locked-title { margin: 0 0 6px; font-family: var(--font-archivo), Impact, sans-serif; font-size: clamp(24px, 4vw, 38px); line-height: 1.15; letter-spacing: -.01em; text-transform: uppercase; color: var(--ink); text-align: center; }
 .shop-locked-message p { margin: 0; max-width: 560px; font-size: 15px; line-height: 1.8; text-align: center; }
 .shop-locked-message p + p { color: var(--muted); }
 /* la mascotte reprend sa place d’origine : grande figure centrée derrière le message,

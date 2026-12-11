@@ -145,13 +145,13 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   },
 ];
 
-// espaces réservés : le merch ne s’affiche que pour ces pseudos (sans sensitive à la casse)
-export const MERCH_ALLOWED = ["tina", "nancy", "mialy", "rishan"];
+// Le merch est ouvert à tout le monde SAUF ces pseudos (insensibles à la casse)
+export const MERCH_BLOCKED = ["aps", "arthur", "rishan", "mathys"];
 
 export function merchAccess(pseudo: string | null): boolean {
   if (!pseudo) return false;
   const name = pseudo.trim().toLowerCase();
-  return MERCH_ALLOWED.includes(name);
+  return !MERCH_BLOCKED.includes(name);
 }
 
 export const AMBASSADOR_BANNER = {
