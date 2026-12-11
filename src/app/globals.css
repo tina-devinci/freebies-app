@@ -647,10 +647,10 @@ a { color: inherit; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
 
-/* la dernière ligne (1fr) absorbe l’espace sous la navigation : le bloc « OUPS »
-   se centre tout seul entre le menu et le bas de l’écran */
-.shop-locked { position: relative; min-height: 100svh; display: grid; grid-template-rows: auto auto auto 1fr; justify-items: center; padding-block: 96px 0; }
-.shop-locked > section { display: grid; justify-items: center; align-content: safe center; gap: 26px; }
+/* colonne unique pleine largeur (sinon les en-têtes rétrécissent et le logo déborde),
+   en-têtes étirés comme sur les autres pages, bloc « OUPS » juste sous la navigation */
+.shop-locked { position: relative; min-height: 72vh; display: grid; grid-template-columns: minmax(0, 1fr); place-content: start center; justify-items: stretch; padding-block: 96px; }
+.shop-locked > section { display: grid; justify-items: center; gap: 26px; margin-top: 28px; }
 .shop-locked-message { position: relative; z-index: 1; display: grid; gap: 14px; justify-items: center; }
 .shop-locked-title { margin: 0 0 6px; font-family: var(--font-archivo), Impact, sans-serif; font-size: clamp(24px, 4vw, 38px); line-height: 1.15; letter-spacing: -.01em; text-transform: uppercase; color: var(--ink); text-align: center; }
 .shop-locked-message p { margin: 0; max-width: 560px; font-size: 15px; line-height: 1.8; text-align: center; }
