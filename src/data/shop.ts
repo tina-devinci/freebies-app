@@ -157,10 +157,12 @@ export function merchAccess(pseudo: string | null): boolean {
 
 export const AMBASSADOR_BANNER = {
   image: "/images/shop/ambassadeurs.png",
-  kicker: "PR · Ambassadeurs",
-  title: "Devient ambassadeur·rice, reçois ton kit Freebies",
+  kicker: "Programme créateur·ices",
+  title: "Ton PR kit, offert.",
   text:
-    "Tu partages tes pop-ups et tes finds ? On t'envoie le kit complet — gourde, tote, tee, casquette — et on repère tes meilleurs moments sur nos réseaux. Pas de nombre minimum, juste de l'amour pour le gratuit.",
+    "Tu partages tes pop-ups et tes finds ? On t’envoie le kit complet et on repère tes meilleurs moments sur nos réseaux.",
+  gifts: ["Gourde", "Tote", "Tee", "Casquette"],
+  note: "Pas de minimum. Juste l’amour du gratuit.",
   ctaLabel: "Postuler sur Instagram",
   ctaHref: "https://www.instagram.com/freebies.paris/",
 };

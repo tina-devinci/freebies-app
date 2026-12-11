@@ -130,22 +130,32 @@ export function ShopPage() {
           )}
         </section>
 
-        <section aria-labelledby="shop-banner-title">
-          <div className="section-heading shop-heading shop-ambassador-heading">
-            <div><span className="section-index">{AMBASSADOR_BANNER.kicker}</span><h2 id="shop-banner-title">{AMBASSADOR_BANNER.title}</h2></div>
+        <section className="shop-pr-section" aria-labelledby="shop-pr-title">
+          <div className="shop-pr-heading">
+            <span>PR · Ambassadeurs</span>
+            <h2 id="shop-pr-title">Devient ambassadeur·rice,</h2>
           </div>
-          <div className="shop-banner">
-          <div className="shop-banner-media">
-            <Image src={AMBASSADOR_BANNER.image} alt="Créatrice portant le kit Freebies" fill sizes="(max-width: 900px) 100vw, 26vw" quality={90} />
-          </div>
-          <div className="shop-banner-copy">
-            <p>{AMBASSADOR_BANNER.text}</p>
-            <div className="shop-cta-row">
-              <a className="shop-btn" href={AMBASSADOR_BANNER.ctaHref} target="_blank" rel="noreferrer">
-                {AMBASSADOR_BANNER.ctaLabel} <span aria-hidden="true">↗</span>
-              </a>
+          <div className="shop-pr-card">
+            <div className="shop-pr-copy">
+              <span className="shop-pr-kicker">{AMBASSADOR_BANNER.kicker}</span>
+              <h3>{AMBASSADOR_BANNER.title}</h3>
+              <p>{AMBASSADOR_BANNER.text}</p>
+              <div className="shop-pr-gifts" aria-label="Le kit comprend">
+                {AMBASSADOR_BANNER.gifts.map((gift) => <span key={gift}>{gift}</span>)}
+              </div>
+              <div className="shop-pr-action-row">
+                <a className="shop-pr-apply" href={AMBASSADOR_BANNER.ctaHref} target="_blank" rel="noreferrer">
+                  {AMBASSADOR_BANNER.ctaLabel} <span aria-hidden="true">↗</span>
+                </a>
+                <span className="shop-pr-note">{AMBASSADOR_BANNER.note}</span>
+              </div>
             </div>
-          </div>
+            <div className="shop-pr-art">
+              <div className="shop-pr-image">
+                <Image src={AMBASSADOR_BANNER.image} alt="Kit PR Freebies offert : sweat, casquette, gourde, snacks et surprises" fill sizes="(max-width: 600px) 78vw, 300px" quality={90} />
+              </div>
+              <span className="shop-pr-free-badge">100%<br />GRATUIT</span>
+            </div>
           </div>
         </section>
 
