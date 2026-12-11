@@ -33,7 +33,7 @@ export function SiteHeader({ active, pinkLogo = false, topRightText }: SiteHeade
         <p>Tout ce qui est gratuit, autour de toi</p>
         <div className="topline-right">
           {topRightText ? <span>{topRightText}</span> : (
-            <a className="insta-link" href="https://www.instagram.com/freebies.paris/" target="_blank" rel="noreferrer">
+            <a className="insta-link" href="https://www.instagram.com/freebies.paris?bqrl=MXdoNG44eGR4bzY4cQ==" target="_blank" rel="noreferrer">
               <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8">
                 <rect x="3" y="3" width="18" height="18" rx="5" />
                 <circle cx="12" cy="12" r="4.2" />

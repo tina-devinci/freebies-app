@@ -12,7 +12,7 @@ export default function JoinPage() {
         <h1>Tu organises quelque chose de gratuit ?</h1>
         <p>Fais découvrir ton pop-up, ton drop ou ton événement à la communauté Freebies.</p>
         <JoinEventForm />
-        <a className="join-instagram" href="https://www.instagram.com/freebies.paris/" target="_blank" rel="noreferrer">Écris-nous sur Instagram <span aria-hidden="true">↗</span></a>
+        <a className="join-instagram" href="https://www.instagram.com/freebies.paris?bqrl=MXdoNG44eGR4bzY4cQ==" target="_blank" rel="noreferrer">Écris-nous sur Instagram <span aria-hidden="true">↗</span></a>
         <Link className="join-back-link" href="/">Retour aux événements du mois</Link>
       </section>
       <footer className="page-footer">
